@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KUISA — Korea University International Student Assistants</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;family=Kalam:wght@400;700&amp;family=Gaegu:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: #1c1d21;
+      }
+      a {
+        color: #9db4ff;
+      }
+      a:hover {
+        color: #c9d6ff;
+      }
+
+      /* ---- Fonts and sizes that differ by language ---- */
+      /* English */
+      .page {
+        font-family: "Figtree", "Pretendard Variable", system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      .hand {
+        font-family: "Kalam", "Gaegu", cursive;
+      }
+      .size-note { font-size: 27px; }
+      .size-caption { font-size: 24px; }
+      .size-sticky { font-size: 22px; }
+      .size-sticky-big { font-size: 26px; }
+      .size-tick-note { font-size: 22px; }
+      .box-offset { margin-top: 3px; }
+
+      /* Korean */
+      :lang(ko) .page {
+        font-family: "Pretendard Variable", system-ui, sans-serif;
+        line-height: 1.7;
+        word-break: keep-all;
+      }
+      :lang(ko) .hand {
+        font-family: "Gaegu", cursive;
+      }
+      :lang(ko) .size-note { font-size: 28px; }
+      :lang(ko) .size-caption { font-size: 25px; }
+      :lang(ko) .size-sticky { font-size: 23px; }
+      :lang(ko) .size-sticky-big { font-size: 27px; }
+      :lang(ko) .size-tick-note { font-size: 23px; }
+      :lang(ko) .box-offset { margin-top: 4px; }
+
+      /* ---- Big headline: the page's own language is the big line ---- */
+      .headline {
+        margin: 20px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        font-weight: inherit;
+        font-size: inherit;
+      }
+      /* English: "A place where everyone can join freely." is big */
+      .tagline { order: 1; font-weight: 900; font-size: clamp(40px, 5.4vw, 80px); line-height: 1.1; letter-spacing: -0.03em; }
+      .slogan { order: 2; font-weight: 500; font-size: clamp(20px, 2.2vw, 27px); }
+      /* Korean: "마음이 머무는 KUISA" is big */
+      :lang(ko) .slogan { order: 1; font-weight: 900; font-size: clamp(48px, 7vw, 100px); line-height: 1.1; letter-spacing: -0.03em; }
+      :lang(ko) .tagline { order: 2; font-weight: 500; font-size: clamp(20px, 2.2vw, 27px); line-height: inherit; letter-spacing: normal; }
+
+      /* EN / 한국어 switch */
+      .lang-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 0 8px;
+        color: #eceae4;
+      }
+      .lang-link[aria-current="true"] {
+        font-weight: 700;
+        text-decoration: none;
+        background: linear-gradient(transparent 55%, rgba(255, 229, 92, 0.42) 55%);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="page"
+      style="
+        background-color: #1c1d21;
+        background-image:
+          linear-gradient(#2a2c33 1px, transparent 1px),
+          linear-gradient(90deg, #2a2c33 1px, transparent 1px);
+        background-size: 28px 28px;
+        color: #eceae4;
+        font-size: 17px;
+        min-height: 100vh;
+        overflow-x: hidden;
+      "
+    >
+      <!-- Header: binder tabs, each opens its own page -->
+      <header style="background: #141519; border-bottom: 2px solid #3a3d45">
+        <div
+          style="
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 16px clamp(16px, 4vw, 48px) 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px 24px;
+          "
+        >
+          <a
+            href="#"
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              padding-bottom: 14px;
+              text-decoration: none;
+              color: #eceae4;
+            "
+          >
+            <img
+              src="logo.png"
+              alt="KUISA logo"
+              style="width: 44px; height: 44px; object-fit: contain"
+            />
+            <span
+              style="display: flex; flex-direction: column; line-height: 1.1"
+              ><span style="font-weight: 900; font-size: 22px">KUISA</span
+              ><span style="font-size: 11.5px; color: #b3b3ba; white-space: nowrap" data-i18n="brand.sub"
+                >Korea University International Student Assistants</span
+              ></span
+            >
+          </a>
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: flex-end;
+              gap: 6px;
+            "
+          >
+            <nav
+              aria-label="Main"
+              data-i18n-aria="nav.label"
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-end;
+                gap: 4px;
+                font-size: 14px;
+                font-weight: 700;
+              "
+            >
+              <a
+                href="#"
+                aria-current="page"
+                data-i18n="nav.home"
+                style="
+                  position: relative;
+                  z-index: 1;
+                  margin-bottom: -2px;
+                  display: inline-flex;
+                  align-items: center;
+                  min-height: 50px;
+                  padding: 0 15px;
+                  background: #1c1d21;
+                  border: 2px solid #3a3d45;
+                  border-bottom: 0;
+                  border-radius: 10px 10px 0 0;
+                  color: #eceae4;
+                  text-decoration: none;
+                "
+                >Home</a
+              >
+              <a
+                href="#"
+                data-i18n="nav.about"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  min-height: 44px;
+                  padding: 0 13px;
+                  background: #ffe55c;
+                  border: 2px solid transparent;
+                  border-bottom: 0;
+                  border-radius: 10px 10px 0 0;
+                  color: #2b2b2b;
+                  text-decoration: none;
+                "
+                >About</a
+              >
+              <a
+                href="#"
+                data-i18n="nav.announcements"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  min-height: 44px;
+                  padding: 0 13px;
+                  background: #ffc9da;
+                  border: 2px solid transparent;
+                  border-bottom: 0;
+                  border-radius: 10px 10px 0 0;
+                  color: #2b2b2b;
+                  text-decoration: none;
+                "
+                >Announcements</a
+              >
+              <a
+                href="#"
+                data-i18n="nav.groups"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  min-height: 44px;
+                  padding: 0 13px;
+                  background: #f2786a;
+                  border: 2px solid transparent;
+                  border-bottom: 0;
+                  border-radius: 10px 10px 0 0;
+                  color: #2b2b2b;
+                  text-decoration: none;
+                "
+                >Small Groups</a
+              >
+              <a
+                href="#"
+                data-i18n="nav.executives"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  min-height: 44px;
+                  padding: 0 13px;
+                  background: #c8ebc4;
+                  border: 2px solid transparent;
+                  border-bottom: 0;
+                  border-radius: 10px 10px 0 0;
+                  color: #2b2b2b;
+                  text-decoration: none;
+                "
+                >Executives</a
+              >
+              <a
+                href="#"
+                data-i18n="nav.guides"
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  min-height: 44px;
+                  padding: 0 13px;
+                  background: #cfe3fa;
+                  border: 2px solid transparent;
+                  border-bottom: 0;
+                  border-radius: 10px 10px 0 0;
+                  color: #2b2b2b;
+                  text-decoration: none;
+                "
+                >Freshman Guide</a
+              >
+            </nav>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 2px;
+                padding: 0 0 8px 12px;
+                font-size: 14px;
+              "
+            >
+              <a href="#en" class="lang-link" data-set-lang="en" lang="en">EN</a>
+              <span aria-hidden="true">/</span>
+              <a href="#ko" class="lang-link" data-set-lang="ko" lang="ko">한국어</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero -->
+      <section
+        style="
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 48px)
+            clamp(64px, 8vw, 104px);
+          display: flex;
+          flex-wrap: wrap;
+          gap: clamp(48px, 6vw, 80px);
+          align-items: center;
+        "
+      >
+        <div style="flex: 1 1 480px; min-width: 0; position: relative">
+          <!-- Memo hidden for now. To bring it back, delete this line and the "END MEMO" line below.
+          <div style="display: flex; align-items: flex-end; gap: 8px">
+            <p
+              class="hand size-note"
+              data-i18n="hero.note"
+              style="
+                margin: 0;
+                line-height: 1.1;
+                color: #9db4ff;
+                transform: rotate(-2deg);
+                transform-origin: left;
+              "
+            >note to self: you're not alone here</p>
+            <svg
+              aria-hidden="true"
+              width="56"
+              height="48"
+              viewBox="0 0 56 48"
+              style="flex: none; margin-bottom: -26px"
+            >
+              <path
+                d="M4 6 C 26 4, 40 14, 44 38"
+                fill="none"
+                stroke="#9DB4FF"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              ></path>
+              <path
+                d="M36 32 L 44 40 L 50 30"
+                fill="none"
+                stroke="#9DB4FF"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </div>
+          END MEMO -->
+          <h1 class="headline" style="margin-top: 0">
+            <span class="slogan">
+            마음이 머무는
+            <span
+              style="
+                background: linear-gradient(
+                  transparent 55%,
+                  rgba(255, 229, 92, 0.42) 55%,
+                  rgba(255, 229, 92, 0.42) 92%,
+                  transparent 92%
+                );
+                padding: 0 4px;
+              "
+              >KUISA</span
+            >
+            </span>
+            <span class="tagline">
+            <span data-i18n="hero.tagline.before">A place where everyone can join</span>
+            <span style="position: relative; display: inline-block"
+              ><span data-i18n="hero.tagline.circled">freely.</span><svg
+                aria-hidden="true"
+                viewBox="0 0 120 50"
+                preserveAspectRatio="none"
+                style="
+                  position: absolute;
+                  left: -10%;
+                  top: -18%;
+                  width: 120%;
+                  height: 136%;
+                "
+              >
+                <path
+                  d="M10 26 C 8 8, 104 4, 112 22 C 118 40, 30 50, 8 34 C 2 28, 14 18, 30 14"
+                  fill="none"
+                  stroke="#9DB4FF"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                ></path></svg
+            ></span>
+            <span data-i18n="hero.tagline.after"></span>
+            </span>
+          </h1>
+          <p style="margin: 24px 0 0; max-width: 32em" data-i18n="hero.intro">We're Korea University International Student Assistants — students who help international students settle in, make friends and figure things out, one week at a time.</p>
+          <div
+            style="
+              margin-top: 32px;
+              display: flex;
+              flex-wrap: wrap;
+              gap: 12px;
+            "
+          >
+            <a
+              href="#"
+              data-i18n="hero.button.main"
+              style="
+                display: inline-flex;
+                align-items: center;
+                min-height: 48px;
+                padding: 0 22px;
+                background: #ffe55c;
+                color: #1c1d21;
+                text-decoration: none;
+                font-weight: 700;
+                border-radius: 8px;
+              "
+              >Announcements</a
+            >
+            <a
+              href="#"
+              data-i18n="hero.button.guides"
+              style="
+                display: inline-flex;
+                align-items: center;
+                min-height: 48px;
+                padding: 0 22px;
+                background: transparent;
+                border: 2px solid #6b6e78;
+                color: #eceae4;
+                text-decoration: none;
+                font-weight: 700;
+                border-radius: 8px;
+              "
+              >Read the freshman guide</a
+            >
+          </div>
+        </div>
+        <div
+          style="
+            flex: 1 1 400px;
+            min-width: 0;
+            position: relative;
+            padding: 16px 8px 56px;
+          "
+        >
+          <figure
+            style="
+              margin: 0;
+              background: #e9e7e1;
+              padding: 12px 12px 48px;
+              box-shadow:
+                0 1px 3px rgba(0, 0, 0, 0.5),
+                0 10px 24px rgba(0, 0, 0, 0.45);
+              transform: rotate(-2deg);
+              position: relative;
+            "
+          >
+            <span
+              aria-hidden="true"
+              style="
+                position: absolute;
+                top: -11px;
+                left: 24px;
+                width: 84px;
+                height: 24px;
+                background: rgba(255, 229, 92, 0.6);
+                transform: rotate(-6deg);
+              "
+            ></span>
+            <span
+              aria-hidden="true"
+              style="
+                position: absolute;
+                top: -11px;
+                right: 24px;
+                width: 84px;
+                height: 24px;
+                background: rgba(255, 229, 92, 0.6);
+                transform: rotate(5deg);
+              "
+            ></span>
+            <img
+              src="groupphoto.png"
+              alt="KUISA 26th Cohort"
+              style="
+                display: block;
+                width: 100%;
+                aspect-ratio: 4 / 3;
+                object-fit: cover;
+              "
+            />
+            <figcaption
+              class="hand size-caption"
+              data-i18n="photo.caption"
+              style="
+                color: #2b2b2b;
+                position: absolute;
+                left: 16px;
+                bottom: 10px;
+              "
+            >KUISA 26th Cohort!</figcaption>
+          </figure>
+          <!-- Sticky note hidden for now. To bring it back, delete this line and the "END STICKY" line below.
+          <div
+            class="hand size-sticky"
+            style="
+              position: absolute;
+              right: -4px;
+              bottom: 0;
+              width: 190px;
+              padding: 16px 18px;
+              background: #ffe55c;
+              color: #2b2b2b;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+              transform: rotate(4deg);
+              line-height: 1.25;
+            "
+          >
+            <span data-i18n="meetup.label">next meetup:</span><br /><span
+              class="size-sticky-big"
+              style="font-weight: 700"
+              data-i18n="meetup.title"
+              >Freshman Dinner</span
+            ><br /><span data-i18n="meetup.when">[place], [time]</span>
+          </div>
+          END STICKY -->
+        </div>
+      </section>
+
+      <!-- Checklist -->
+      <section
+        style="
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: 0 clamp(16px, 4vw, 48px) clamp(64px, 8vw, 104px);
+        "
+      >
+        <h2
+          data-i18n="help.title"
+          style="
+            margin: 0;
+            font-weight: 900;
+            font-size: clamp(30px, 3.6vw, 46px);
+          "
+        >Things we can help with</h2>
+        <ul
+          style="
+            margin: 28px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 8px 40px;
+            font-size: 19px;
+          "
+        >
+          <li
+            style="
+              display: flex;
+              gap: 14px;
+              align-items: flex-start;
+              padding: 12px 0;
+            "
+          >
+            <span
+              aria-hidden="true"
+              class="hand box-offset"
+              style="
+                flex: none;
+                width: 24px;
+                height: 24px;
+                border: 2px solid #8a8d96;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 22px;
+                color: #9db4ff;
+              "
+              >✓</span
+            ><span
+              ><strong data-i18n="help.1.title">Settling in</strong><br /><span
+                style="font-size: 16px; color: #b3b3ba"
+                data-i18n="help.1.text"
+                >Help with getting used to life at KU and in Seoul</span
+              ></span
+            >
+          </li>
+          <li
+            style="
+              display: flex;
+              gap: 14px;
+              align-items: flex-start;
+              padding: 12px 0;
+            "
+          >
+            <span
+              aria-hidden="true"
+              class="hand box-offset"
+              style="
+                flex: none;
+                width: 24px;
+                height: 24px;
+                border: 2px solid #8a8d96;
+                border-radius: 4px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 22px;
+                color: #9db4ff;
+              "
+              >✓</span
+            ><span
+              ><strong data-i18n="help.2.title">Making friends</strong><br /><span
+                style="font-size: 16px; color: #b3b3ba"
+                data-i18n="help.2.text"
+                >Meet new people at our events and small groups</span
+              ></span
+            >
+          </li>
+          <li
+            style="
+              display: flex;
+              gap: 14px;
+              align-items: flex-start;
+              padding: 12px 0;
+            "
+          >
+            <span
+              aria-hidden="true"
+              class="box-offset"
+              style="
+                flex: none;
+                width: 24px;
+                height: 24px;
+                border: 2px solid #8a8d96;
+                border-radius: 4px;
+              "
+            ></span
+            ><span
+              ><strong data-i18n="help.3.title">Any question at all</strong><br /><span
+                style="font-size: 16px; color: #b3b3ba"
+                ><span data-i18n="help.3.before">DM us on Instagram </span><a
+                  href="https://www.instagram.com/ku_kuisa/"
+                  target="_blank"
+                  rel="noopener"
+                  >@ku_kuisa</a
+                ><span data-i18n="help.3.after"></span></span
+              ></span
+            >
+          </li>
+        </ul>
+        <p
+          class="hand size-tick-note"
+          data-i18n="help.tick"
+          style="
+            margin: 8px 0 0 38px;
+            color: #9db4ff;
+          "
+        >↑ the last box is yours to tick :)</p>
+      </section>
+
+      <!-- Events -->
+      <section
+        style="
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: 0 clamp(16px, 4vw, 48px) clamp(80px, 10vw, 128px);
+        "
+      >
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+          "
+        >
+          <h2
+            style="
+              margin: 0;
+              font-weight: 900;
+              font-size: clamp(30px, 3.6vw, 46px);
+            "
+          >
+            <span data-i18n="events.title">Coming up</span>
+            <span
+              class="hand"
+              data-i18n="events.note"
+              style="
+                font-weight: 400;
+                font-size: 0.7em;
+                color: #9db4ff;
+              "
+              >(don't forget!)</span
+            >
+          </h2>
+          <a href="#" style="font-weight: 700; padding: 12px 0" data-i18n="events.all"
+            >All events →</a
+          >
+        </div>
+        <div
+          style="
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+          "
+        >
+          <a
+            href="#"
+            style="
+              display: flex;
+              flex-direction: column;
+              min-height: 230px;
+              padding: 22px;
+              background: #ffe55c;
+              color: #2b2b2b;
+              text-decoration: none;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+              transform: rotate(-1.5deg);
+            "
+            ><p class="hand" style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15" data-i18n="event1.name">Freshman Dinner</p>
+            <p
+              class="hand"
+              data-i18n="event.tbd"
+              style="
+                margin: 8px 0 0;
+                font-size: 22px;
+                font-weight: 700;
+                line-height: 1;
+              "
+            >Date TBD</p>
+            <p
+              class="hand"
+              data-i18n="event.details"
+              style="
+                margin: auto 0 0;
+                padding-top: 16px;
+                font-size: 18px;
+                font-weight: 700;
+              "
+            >Details →</p></a
+          >
+          <a
+            href="#"
+            style="
+              display: flex;
+              flex-direction: column;
+              min-height: 230px;
+              padding: 22px;
+              background: #ffc9da;
+              color: #2b2b2b;
+              text-decoration: none;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+              transform: rotate(1deg);
+            "
+            ><p class="hand" style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15" data-i18n="event2.name">Baseball Viewing</p>
+            <p
+              class="hand"
+              data-i18n="event.tbd"
+              style="
+                margin: 8px 0 0;
+                font-size: 22px;
+                font-weight: 700;
+                line-height: 1;
+              "
+            >Date TBD</p>
+            <p
+              class="hand"
+              data-i18n="event.details"
+              style="
+                margin: auto 0 0;
+                padding-top: 16px;
+                font-size: 18px;
+                font-weight: 700;
+              "
+            >Details →</p></a
+          >
+          <a
+            href="#"
+            style="
+              display: flex;
+              flex-direction: column;
+              min-height: 230px;
+              padding: 22px;
+              background: #c8ebc4;
+              color: #2b2b2b;
+              text-decoration: none;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+              transform: rotate(-0.5deg);
+            "
+            ><p class="hand" style="margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15" data-i18n="event3.name">Opening Party</p>
+            <p
+              class="hand"
+              data-i18n="event.tbd"
+              style="
+                margin: 8px 0 0;
+                font-size: 22px;
+                font-weight: 700;
+                line-height: 1;
+              "
+            >Date TBD</p>
+            <p
+              class="hand"
+              data-i18n="event.details"
+              style="
+                margin: auto 0 0;
+                padding-top: 16px;
+                font-size: 18px;
+                font-weight: 700;
+              "
+            >Details →</p></a
+          >
+        </div>
+      </section>
+    </div>
+
+    <script>
+      /*
+        HOW THE LANGUAGES WORK
+        - English is written directly in the page above.
+        - Korean is in the list below. Each line matches an element in the
+          page with the same data-i18n="..." name.
+        - To change Korean text, edit it here. To change English, edit the page.
+        - If a Korean line is missing, that spot just stays in English.
+      */
+      var KO = {
+        "page.title": "KUISA — 고려대학교 국제학생 도우미",
+        "brand.sub": "고려대학교 국제학생 도우미",
+        "nav.label": "주 메뉴",
+        "nav.home": "홈",
+        "nav.about": "소개",
+        "nav.announcements": "공지",
+        "nav.groups": "소모임",
+        "nav.executives": "운영진",
+        "nav.guides": "신입생 가이드",
+
+        "hero.note": "메모: 여기선 혼자가 아니야",
+        "hero.tagline.before": "누구나",
+        "hero.tagline.circled": "자유롭게",
+        "hero.tagline.after": "함께할 수 있는 곳.",
+        "hero.intro": "고려대학교 국제학생 도우미 KUISA는 국제학생들이 학교생활에 적응하고, 친구를 사귀고, 궁금한 것들을 해결할 수 있도록 돕는 학생 단체예요. 한 주씩, 천천히 함께해요.",
+        "hero.button.main": "공지",
+        "hero.button.guides": "신입생 가이드 읽기",
+
+        "photo.caption": "KUISA 26기!",
+        "meetup.label": "다음 모임:",
+        "meetup.title": "[월] [일]",
+        "meetup.when": "[장소], [시간]",
+
+        "help.title": "이런 걸 도와드려요",
+        "help.1.title": "학교생활 적응",
+        "help.1.text": "고려대와 서울 생활에 적응할 수 있도록 도와드려요",
+        "help.2.title": "친구 사귀기",
+        "help.2.text": "행사와 소모임에서 새로운 친구들을 만나요",
+        "help.3.title": "무엇이든 물어보기",
+        "help.3.before": "인스타그램 ",
+        "help.3.after": "로 DM 주세요",
+        "help.tick": "↑ 마지막 칸은 네가 체크할 차례 :)",
+
+        "events.title": "다가오는 행사",
+        "events.note": "(잊지 마!)",
+        "events.all": "전체 행사 →",
+        "event.tbd": "날짜 미정",
+        "event1.name": "신입생 만찬회",
+        "event2.name": "신입생 야구 단체 관람",
+        "event3.name": "개강파티",
+        "event.details": "자세히 보기 →",
+      };
+
+      (function () {
+        var textEls = document.querySelectorAll("[data-i18n]");
+        var ariaEls = document.querySelectorAll("[data-i18n-aria]");
+        var enTitle = document.title;
+
+        // Remember the English that is written in the page
+        textEls.forEach(function (el) { el._en = el.textContent; });
+        ariaEls.forEach(function (el) { el._en = el.getAttribute("aria-label"); });
+
+        function setLang(lang) {
+          if (lang !== "ko") lang = "en";
+          var ko = lang === "ko";
+          textEls.forEach(function (el) {
+            var k = el.getAttribute("data-i18n");
+            el.textContent = ko && k in KO ? KO[k] : el._en;
+          });
+          ariaEls.forEach(function (el) {
+            var k = el.getAttribute("data-i18n-aria");
+            el.setAttribute("aria-label", ko && k in KO ? KO[k] : el._en);
+          });
+          document.querySelectorAll("[data-set-lang]").forEach(function (a) {
+            if (a.getAttribute("data-set-lang") === lang) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
+          document.documentElement.lang = lang;
+          document.title = ko ? KO["page.title"] : enTitle;
+          try { localStorage.setItem("kuisa-lang", lang); } catch (e) {}
+        }
+
+        document.addEventListener("click", function (e) {
+          var link = e.target.closest("[data-set-lang]");
+          if (!link) return;
+          e.preventDefault();
+          var lang = link.getAttribute("data-set-lang");
+          setLang(lang);
+          history.replaceState(null, "", "#" + lang);
+        });
+
+        var start = location.hash.slice(1);
+        if (start !== "en" && start !== "ko") {
+          try { start = localStorage.getItem("kuisa-lang"); } catch (e) { start = null; }
+        }
+        if (!start) {
+          start = (navigator.language || "").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
+        }
+        setLang(start);
+      })();
+    </script>
+  </body>
+</html>
