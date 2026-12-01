@@ -61,6 +61,13 @@ var HEADER_KO = {
     "</div></header>";
 
   document.currentScript.insertAdjacentHTML("beforebegin", header);
+
+  // On phones the tabs scroll sideways: start with the open tab in view
+  var nav = document.querySelector(".site-header .tabs");
+  var open = nav && nav.querySelector('[aria-current="page"]');
+  if (open && nav.scrollWidth > nav.clientWidth) {
+    nav.scrollLeft = open.offsetLeft - (nav.clientWidth - open.offsetWidth) / 2;
+  }
 })();
 
 /* ---- 2. English / Korean switch ---- */

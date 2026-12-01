@@ -153,5 +153,69 @@ a:hover {
 .lang-link[aria-current="true"] {
   font-weight: 700;
   text-decoration: none;
-  background: linear-gradient(transparent 55%, rgba(255, 229, 92, 0.42) 55%);
+  /* Highlighter stroke across the lower half of the text, whatever the button height */
+  background: linear-gradient(
+    transparent calc(50% - 1px),
+    rgba(255, 229, 92, 0.42) calc(50% - 1px),
+    rgba(255, 229, 92, 0.42) calc(50% + 8px),
+    transparent calc(50% + 8px)
+  );
+}
+
+/* ---- Phones and small tablets ---- */
+@media (max-width: 700px) {
+  .site-header-inner {
+    padding-top: 12px;
+    gap: 10px 12px;
+    align-items: center;
+  }
+  .brand {
+    flex: 1 1 0;
+    padding-bottom: 0;
+    min-width: 0;
+  }
+  /* Let the subtitle wrap instead of running off small screens */
+  .brand-sub {
+    white-space: normal;
+  }
+  /* Logo + language switch on the first row, tabs on the second */
+  .header-right {
+    display: contents;
+  }
+  .lang-switch {
+    order: 1;
+    padding: 0;
+  }
+  .lang-link {
+    min-height: 44px;
+  }
+  /* Tabs: one row you can swipe sideways, still sitting on the line */
+  .tabs {
+    order: 2;
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: -2px;
+    position: relative;
+    z-index: 1;
+    font-size: 13.5px;
+    /* Fade at the right edge hints there are more tabs */
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab {
+    flex: none;
+    min-height: 40px;
+    padding: 0 11px;
+    margin-bottom: 2px;
+  }
+  .tab[aria-current="page"] {
+    min-height: 44px;
+    padding: 0 13px;
+    margin-bottom: 0;
+  }
 }
