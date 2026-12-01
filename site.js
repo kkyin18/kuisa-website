@@ -16,7 +16,7 @@
 var TABS = [
   ["home", "index.html", "Home", "홈", "#e9e7e1"],
   ["about", "#", "About", "소개", "#ffe55c"],
-  ["announcements", "#", "Announcements", "공지", "#ffc9da"],
+  ["announcements", "announcements.html", "Announcements", "공지", "#ffc9da"],
   ["clubs", "clubs.html", "Clubs", "소모임", "#f2786a"],
   ["executives", "executives.html", "Executives", "운영진", "#c8ebc4"],
   ["guides", "#", "Freshman Guide", "신입생 가이드", "#cfe3fa"],
@@ -102,6 +102,10 @@ document.addEventListener("DOMContentLoaded", function () {
     document.documentElement.lang = lang;
     document.title = ko && KO["page.title"] ? KO["page.title"] : enTitle;
     try { localStorage.setItem("kuisa-lang", lang); } catch (e) {}
+    // Pages that draw content with JavaScript (e.g. announcements)
+    // listen for this and redraw in the new language.
+    window.KUISA_LANG = lang;
+    document.dispatchEvent(new CustomEvent("kuisa-lang", { detail: lang }));
   }
 
   document.addEventListener("click", function (e) {

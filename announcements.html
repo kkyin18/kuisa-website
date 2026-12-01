@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Announcements — KUISA</title>
+
+    <!-- Link preview (KakaoTalk, Instagram, Discord...) and browser tab icon.
+         The image address must be the full https:// address. -->
+    <meta name="description" content="News, events and deadlines from KUISA." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KUISA" />
+    <meta property="og:title" content="Announcements — KUISA" />
+    <meta property="og:description" content="News, events and deadlines from KUISA." />
+    <meta property="og:url" content="https://kkyin18.github.io/kuisa-website/announcements.html" />
+    <meta property="og:image" content="https://kkyin18.github.io/kuisa-website/logo.png" />
+    <meta property="og:image:alt" content="KUISA logo" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&amp;family=Kalam:wght@400;700&amp;family=Gaegu:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      /* ---- Category chips ---- */
+      .tools {
+        margin-top: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips button {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 2px solid var(--c, #6b6e78);
+        background: transparent;
+        color: #eceae4;
+        cursor: pointer;
+      }
+      .chips button[aria-pressed="true"] {
+        background: var(--c, #eceae4);
+        color: #1c1d21;
+      }
+      .search {
+        flex: 1 1 220px;
+        max-width: 320px;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 2px solid #3a3d45;
+        background: #23252b;
+        color: #eceae4;
+        font: inherit;
+        font-size: 16px;
+      }
+      .cat {
+        display: inline-block;
+        padding: 1px 9px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #2b2b2b;
+        background: var(--c);
+      }
+      .new {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 0 6px;
+        border: 2px solid #f2786a;
+        border-radius: 4px;
+        color: #f2786a;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1.3;
+        transform: rotate(-6deg);
+        vertical-align: middle;
+      }
+
+      /* ---- Card news grid ---- */
+      .cards {
+        margin: 36px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 52px 36px;
+      }
+      @media (max-width: 900px) {
+        .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 540px) {
+        .cards { grid-template-columns: minmax(0, 1fr); }
+      }
+      .cards a {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+      .card-photo {
+        position: relative;
+        background: #e9e7e1;
+        padding: 8px 8px 10px;
+        box-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.5),
+          0 10px 24px rgba(0, 0, 0, 0.4);
+        transform: rotate(var(--t, 0deg));
+        transition: transform 0.25s ease;
+      }
+      .cards a:hover .card-photo,
+      .cards a:focus-visible .card-photo {
+        transform: rotate(0deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card-photo { transition: none; }
+      }
+      .tape {
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        width: 76px;
+        height: 22px;
+        margin-left: -38px;
+        background: var(--c);
+        opacity: 0.75;
+        transform: rotate(-4deg);
+      }
+      .card-photo .cat {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+      }
+      .count {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .cards h2 {
+        margin: 18px 0 0;
+        font-size: 19px;
+        line-height: 1.35;
+      }
+      .cards time {
+        display: block;
+        margin-top: 4px;
+        color: #b3b3ba;
+        font-size: 14px;
+      }
+      .empty {
+        margin-top: 36px;
+        color: #b3b3ba;
+      }
+
+      /* A slide: real card-news image, or a plain cover until one is added */
+      .slide {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+      .cover {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 10%;
+        background: var(--bg);
+        color: #fff;
+      }
+      .cover small {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        opacity: 0.85;
+      }
+      .cover strong {
+        margin-top: 8px;
+        font-size: clamp(22px, 2.4vw, 30px);
+        line-height: 1.2;
+        font-weight: 900;
+      }
+
+      /* ---- Single announcement ---- */
+      .post {
+        max-width: 760px;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-weight: 700;
+      }
+      .carousel {
+        position: relative;
+        margin-top: 16px;
+        background: #e9e7e1;
+        padding: 10px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      }
+      .carousel .cover strong {
+        font-size: clamp(26px, 4vw, 40px);
+      }
+      .carousel button {
+        position: absolute;
+        top: 50%;
+        width: 44px;
+        height: 44px;
+        margin-top: -22px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 255, 255, 0.9);
+        color: #1c1d21;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .carousel .prev { left: 20px; }
+      .carousel .next { right: 20px; }
+      .carousel .num {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        padding: 2px 10px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .dotsrow {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .dotsrow i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #6b6e78;
+      }
+      .dotsrow i.on {
+        background: #ffe55c;
+      }
+      .post-meta {
+        margin-top: 24px;
+      }
+      .post h1 {
+        margin: 12px 0 0;
+        font-size: clamp(26px, 3.4vw, 36px);
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+      .post time {
+        display: block;
+        margin-top: 6px;
+        color: #b3b3ba;
+      }
+      .post .body {
+        margin-top: 20px;
+        white-space: pre-line;
+        color: #d6d4ce;
+      }
+      .post-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 8px;
+        font: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn-main {
+        background: #ffe55c;
+        border: 2px solid #ffe55c;
+        color: #1c1d21;
+      }
+      .btn-main:hover { color: #1c1d21; }
+      .btn-plain {
+        background: transparent;
+        border: 2px solid #6b6e78;
+        color: #eceae4;
+      }
+      .credit {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px dashed #3a3d45;
+        color: #b3b3ba;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body data-page="announcements">
+    <div class="page">
+      <!-- Header and tabs are drawn by site.js (edit them there) -->
+      <script src="site.js"></script>
+
+      <main
+        style="
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)
+            clamp(80px, 10vw, 128px);
+        "
+      >
+        <!-- List of all announcements -->
+        <div id="list-view">
+          <h1
+            style="
+              margin: 0;
+              font-weight: 900;
+              font-size: clamp(40px, 5vw, 68px);
+              line-height: 1.1;
+              letter-spacing: -0.03em;
+            "
+            data-i18n="ann.title"
+          >Announcements</h1>
+          <p
+            class="hand"
+            data-i18n="ann.note"
+            style="
+              margin: 10px 0 0;
+              font-size: 24px;
+              color: #9db4ff;
+              transform: rotate(-1.5deg);
+              transform-origin: left;
+            "
+          >(check back often!)</p>
+          <div class="tools">
+            <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+            <input class="search" id="search" type="search" />
+          </div>
+          <ul class="cards" id="cards"></ul>
+        </div>
+
+        <!-- One announcement (opened with announcements.html?post=...) -->
+        <article class="post" id="post-view" hidden></article>
+      </main>
+    </div>
+
+    <script>
+      /*
+        KOREAN TEXT FOR THIS PAGE (the fixed parts)
+        - The announcements themselves are in the POSTS list further down.
+      */
+      var KO = {
+        "page.title": "공지 — KUISA",
+        "ann.title": "공지",
+        "ann.note": "(자주 확인해 주세요!!)",
+      };
+
+      /*
+        CATEGORIES — the chips at the top. [English, Korean, colour]
+      */
+      var CATS = {
+        event: ["Event", "행사", "#ffc9da"],
+        notice: ["Notice", "공지", "#cfe3fa"],
+        closed: ["Closed", "마감", "#c9c7c1"],
+      };
+      // Plain cover colours used until real card-news images are added
+      var COVERS = {
+        event: "linear-gradient(135deg, #d86a8c, #8e4a8f)",
+        notice: "linear-gradient(135deg, #5b86c9, #2f4f8a)",
+        closed: "linear-gradient(135deg, #8a8d96, #4a4d55)",
+      };
+
+      /*
+        ANNOUNCEMENTS — newest are shown first (sorted by date).
+        Each one:
+          id:       short name used in the link, e.g. announcements.html?post=freshman-dinner
+          category: event / notice / closed
+          date:     the day it was posted, "YYYY-MM-DD"
+          title:    { en: "...", ko: "..." }
+          body:     { en: "...", ko: "..." }   (use \n for a new line)
+          images:   card-news slides, e.g. ["announcements/dinner-1.png", "announcements/dinner-2.png"]
+                    leave as [] to show a plain coloured cover instead
+          button:   optional, { en: "Sign up", ko: "신청하기", url: "https://..." }
+          by:       optional, who posted it, { en: "...", ko: "..." }
+        Later these will come from the database instead of this list.
+      */
+      var POSTS = [
+        {
+          id: "freshman-dinner",
+          category: "event",
+          date: "2026-12-01",
+          title: { en: "Freshman Dinner", ko: "신입생 만찬회" },
+          body: {
+            en: "Date TBD.\nDetails will be posted here soon.",
+            ko: "날짜 미정.\n자세한 내용은 곧 공지할게요.",
+          },
+          images: [],
+        },
+        {
+          id: "baseball-viewing",
+          category: "event",
+          date: "2026-12-01",
+          title: { en: "Baseball Viewing", ko: "신입생 야구 단체 관람" },
+          body: {
+            en: "Date TBD.\nDetails will be posted here soon.",
+            ko: "날짜 미정.\n자세한 내용은 곧 공지할게요.",
+          },
+          images: [],
+        },
+        {
+          id: "opening-party",
+          category: "event",
+          date: "2026-12-01",
+          title: { en: "Opening Party", ko: "개강파티" },
+          body: {
+            en: "Date TBD.\nDetails will be posted here soon.",
+            ko: "날짜 미정.\n자세한 내용은 곧 공지할게요.",
+          },
+          images: [],
+        },
+      ];
+
+      /* ---------- Everything below draws the page; no need to edit ---------- */
+      var UI = {
+        all: { en: "All", ko: "전체" },
+        search: { en: "Search announcements", ko: "공지 검색" },
+        empty: { en: "No announcements found.", ko: "해당하는 공지가 없어요." },
+        back: { en: "← All announcements", ko: "← 공지 목록" },
+        copy: { en: "Copy link", ko: "링크 복사" },
+        copied: { en: "Link copied!", ko: "링크가 복사됐어요!" },
+        prev: { en: "Previous slide", ko: "이전 장" },
+        next: { en: "Next slide", ko: "다음 장" },
+        slides: { en: "slides", ko: "장" },
+        posted: { en: "Posted by", ko: "작성" },
+        notFound: { en: "This announcement doesn't exist anymore.", ko: "이 공지는 더 이상 없어요." },
+      };
+      var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var TILTS = ["-1.5deg", "1deg", "-0.5deg", "1.5deg", "-1deg", "0.5deg"];
+      var lang = "en", filter = "all", query = "", slideIndex = 0;
+
+      function t(obj) { return obj ? obj[lang] || obj.en || "" : ""; }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function fmtDate(s) {
+        var p = s.split("-");
+        return lang === "ko" ? p[0] + "." + p[1] + "." + p[2] : MON[+p[1] - 1] + " " + +p[2] + ", " + p[0];
+      }
+      function isNew(p) {
+        var days = (Date.now() - new Date(p.date + "T00:00:00")) / 864e5;
+        return days >= 0 && days <= 7;
+      }
+      function catBadge(p) {
+        var c = CATS[p.category];
+        return '<span class="cat" style="--c:' + c[2] + '">' + (lang === "ko" ? c[1] : c[0]) + "</span>";
+      }
+      function newStamp(p) { return isNew(p) ? '<span class="new hand">NEW</span>' : ""; }
+      function slideHTML(p, i, eager) {
+        if (p.images && p.images[i]) {
+          return '<img class="slide" src="' + esc(p.images[i]) + '" alt="' + esc(t(p.title)) + (p.images.length > 1 ? " (" + (i + 1) + "/" + p.images.length + ")" : "") + '"' + (eager ? "" : ' loading="lazy"') + " />";
+        }
+        var c = CATS[p.category];
+        return '<div class="slide cover" style="--bg:' + COVERS[p.category] + '" role="img" aria-label="' + esc(t(p.title)) + '"><small>KUISA · ' + (lang === "ko" ? c[1] : c[0].toUpperCase()) + "</small><strong>" + esc(t(p.title)) + "</strong></div>";
+      }
+      function sorted() {
+        return POSTS.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      }
+
+      function drawChips() {
+        var keys = ["all"].concat(Object.keys(CATS));
+        document.getElementById("chips").innerHTML = keys.map(function (k) {
+          var c = CATS[k];
+          var label = k === "all" ? t(UI.all) : lang === "ko" ? c[1] : c[0];
+          return '<button type="button" data-cat="' + k + '" aria-pressed="' + (filter === k) + '"' + (c ? ' style="--c:' + c[2] + '"' : "") + ">" + label + "</button>";
+        }).join("");
+        var s = document.getElementById("search");
+        s.placeholder = t(UI.search);
+        s.setAttribute("aria-label", t(UI.search));
+      }
+
+      function drawCards() {
+        var q = query.toLowerCase();
+        var items = sorted().filter(function (p) {
+          if (filter !== "all" && p.category !== filter) return false;
+          if (!q) return true;
+          return [p.title.en, p.title.ko, p.body && p.body.en, p.body && p.body.ko].join(" ").toLowerCase().indexOf(q) > -1;
+        });
+        var ul = document.getElementById("cards");
+        if (!items.length) {
+          ul.innerHTML = '<li class="empty">' + t(UI.empty) + "</li>";
+          return;
+        }
+        ul.innerHTML = items.map(function (p, i) {
+          var n = (p.images || []).length;
+          return '<li><a href="?post=' + encodeURIComponent(p.id) + '" data-post="' + esc(p.id) + '">' +
+            '<div class="card-photo" style="--t:' + TILTS[i % TILTS.length] + ";--c:" + CATS[p.category][2] + '">' +
+            '<span class="tape" aria-hidden="true"></span>' + slideHTML(p, 0) + catBadge(p) +
+            (n > 1 ? '<span class="count" aria-label="' + n + " " + t(UI.slides) + '">▣ ' + n + "</span>" : "") +
+            "</div><h2>" + esc(t(p.title)) + newStamp(p) + '</h2><time datetime="' + p.date + '">' + fmtDate(p.date) + "</time></a></li>";
+        }).join("");
+      }
+
+      function currentPost() {
+        var id = new URLSearchParams(location.search).get("post");
+        if (!id) return null;
+        return POSTS.find(function (p) { return p.id === id; }) || { missing: true };
+      }
+
+      function drawPost(p) {
+        var el = document.getElementById("post-view");
+        if (p.missing) {
+          el.innerHTML = '<a class="back" href="announcements.html">' + t(UI.back) + '</a><p class="empty">' + t(UI.notFound) + "</p>";
+          return;
+        }
+        var n = (p.images || []).length || 1;
+        if (slideIndex >= n) slideIndex = 0;
+        var html = '<a class="back" href="announcements.html">' + t(UI.back) + "</a>";
+        html += '<div class="carousel">' + slideHTML(p, slideIndex, true);
+        if (n > 1) {
+          html += '<span class="num">' + (slideIndex + 1) + " / " + n + "</span>" +
+            '<button type="button" class="prev" aria-label="' + t(UI.prev) + '">‹</button>' +
+            '<button type="button" class="next" aria-label="' + t(UI.next) + '">›</button>';
+        }
+        html += "</div>";
+        if (n > 1) {
+          html += '<div class="dotsrow" aria-hidden="true">' + Array.from({ length: n }, function (_, i) { return '<i class="' + (i === slideIndex ? "on" : "") + '"></i>'; }).join("") + "</div>";
+        }
+        html += '<div class="post-meta">' + catBadge(p) + newStamp(p) + "</div>";
+        html += "<h1>" + esc(t(p.title)) + '</h1><time datetime="' + p.date + '">' + fmtDate(p.date) + "</time>";
+        html += '<div class="body">' + esc(t(p.body)) + "</div>";
+        html += '<div class="post-actions">';
+        if (p.button && p.button.url) {
+          html += '<a class="btn btn-main" href="' + esc(p.button.url) + '" target="_blank" rel="noopener">' + esc(t(p.button)) + " →</a>";
+        }
+        html += '<button type="button" class="btn btn-plain" id="copy">' + t(UI.copy) + "</button></div>";
+        if (p.by) html += '<p class="credit">' + t(UI.posted) + ": " + esc(t(p.by)) + "</p>";
+        el.innerHTML = html;
+        document.title = t(p.title) + " — KUISA";
+      }
+
+      function draw() {
+        var p = currentPost();
+        document.getElementById("list-view").hidden = !!p;
+        document.getElementById("post-view").hidden = !p;
+        if (p) drawPost(p);
+        else { drawChips(); drawCards(); }
+      }
+
+      // Redraw whenever the language changes (site.js sends this)
+      document.addEventListener("kuisa-lang", function (e) { lang = e.detail; draw(); });
+
+      document.getElementById("chips").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cat]");
+        if (!b) return;
+        filter = b.getAttribute("data-cat");
+        drawChips();
+        drawCards();
+      });
+      document.getElementById("search").addEventListener("input", function () {
+        query = this.value.trim();
+        drawCards();
+      });
+      document.getElementById("post-view").addEventListener("click", function (e) {
+        var p = currentPost();
+        if (!p || p.missing) return;
+        var n = (p.images || []).length;
+        if (e.target.closest(".next")) { slideIndex = (slideIndex + 1) % n; drawPost(p); }
+        if (e.target.closest(".prev")) { slideIndex = (slideIndex - 1 + n) % n; drawPost(p); }
+        if (e.target.id === "copy") {
+          var url = location.origin + location.pathname + "?post=" + encodeURIComponent(p.id);
+          var btn = e.target;
+          var done = function () { btn.textContent = t(UI.copied); setTimeout(function () { btn.textContent = t(UI.copy); }, 2000); };
+          if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt(t(UI.copy), url); });
+          else prompt(t(UI.copy), url);
+        }
+      });
+      // Swipe left/right on the slides (phones)
+      var touchX = null;
+      document.getElementById("post-view").addEventListener("touchstart", function (e) {
+        if (e.target.closest(".carousel")) touchX = e.touches[0].clientX;
+      }, { passive: true });
+      document.getElementById("post-view").addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) < 40) return;
+        var btn = this.querySelector(dx < 0 ? ".next" : ".prev");
+        if (btn) btn.click();
+      });
+    </script>
+  </body>
+</html>
