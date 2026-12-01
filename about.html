@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — KUISA</title>
+
+    <!-- Link preview (KakaoTalk, Instagram, Discord...) and browser tab icon.
+         The image address must be the full https:// address. -->
+    <meta name="description" content="What KUISA is, how we're organized and what we do together." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KUISA" />
+    <meta property="og:title" content="About — KUISA" />
+    <meta property="og:description" content="What KUISA is, how we're organized and what we do together." />
+    <meta property="og:url" content="https://kkyin18.github.io/kuisa-website/about.html" />
+    <meta property="og:image" content="https://kkyin18.github.io/kuisa-website/logo.png" />
+    <meta property="og:image:alt" content="KUISA logo" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&amp;family=Kalam:wght@400;700&amp;family=Gaegu:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      .section-title {
+        margin: clamp(64px, 8vw, 96px) 0 0;
+        font-weight: 900;
+        font-size: clamp(28px, 3.2vw, 40px);
+        line-height: 1.2;
+      }
+      .lead {
+        margin: 24px 0 0;
+        max-width: 38em;
+        font-size: 18px;
+      }
+      .lead + .lead {
+        margin-top: 14px;
+      }
+
+      /* ---- How we're organized: 회장단 on top, teams below ---- */
+      .org {
+        margin-top: 40px;
+        max-width: 980px;
+      }
+      .org-teams {
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 20px;
+      }
+      @media (max-width: 860px) {
+        .org-teams { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @media (max-width: 480px) {
+        .org-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      .org-teams li {
+        background: #e9e7e1;
+        color: #2b2b2b;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        transform: rotate(var(--t, 0deg));
+        border-top: 10px solid var(--c);
+        padding: 18px 10px;
+      }
+      .org-teams strong {
+        display: block;
+        font-size: 18px;
+        font-weight: 900;
+      }
+      /* 회장단: same card as the teams, centred on its own row */
+      .org-top {
+        display: flex;
+        justify-content: center;
+        margin-top: 0;
+      }
+      .org-top li {
+        box-sizing: border-box;
+        width: calc((100% - 4 * 20px) / 5);
+      }
+      @media (max-width: 860px) {
+        .org-top li { width: calc((100% - 2 * 20px) / 3); }
+      }
+      @media (max-width: 480px) {
+        .org-top li { width: calc((100% - 20px) / 2); }
+      }
+      .org-note {
+        margin: 28px 0 0;
+      }
+
+      /* ---- Bud & Buddy ---- */
+      .pair {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+        max-width: 900px;
+      }
+      @media (max-width: 640px) {
+        .pair { grid-template-columns: minmax(0, 1fr); }
+        .pair-mid { transform: rotate(90deg); justify-self: center; }
+      }
+      .sticky {
+        padding: 22px 22px 24px;
+        background: var(--c);
+        color: #2b2b2b;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        transform: rotate(var(--t));
+      }
+      .sticky h3 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.1;
+      }
+      .sticky .who {
+        margin: 4px 0 0;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .sticky p {
+        margin: 10px 0 0;
+        font-size: 16px;
+      }
+      .pair-mid {
+        font-size: 34px;
+        color: #f2786a;
+        text-align: center;
+      }
+
+      /* ---- What we do: small sticky notes ---- */
+      .tags {
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .tags li {
+        padding: 12px 20px;
+        background: var(--c);
+        color: #2b2b2b;
+        font-size: 24px;
+        font-weight: 700;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+        transform: rotate(var(--t));
+      }
+
+      /* ---- Contact ---- */
+      .contact {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .contact a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 8px;
+        background: #ffe55c;
+        color: #1c1d21;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .contact a.plain {
+        background: transparent;
+        border: 2px solid #6b6e78;
+        color: #eceae4;
+      }
+    </style>
+  </head>
+  <body data-page="about">
+    <div class="page">
+      <!-- Header and tabs are drawn by site.js (edit them there) -->
+      <script src="site.js"></script>
+
+      <main
+        style="
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)
+            clamp(80px, 10vw, 128px);
+        "
+      >
+        <!-- Intro -->
+        <h1
+          style="
+            margin: 0;
+            font-weight: 900;
+            font-size: clamp(40px, 5vw, 68px);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+          "
+          data-i18n="about.title"
+        >About KUISA</h1>
+        <p
+          class="hand"
+          data-i18n="about.note"
+          style="
+            margin: 10px 0 0;
+            font-size: 24px;
+            color: #9db4ff;
+            transform: rotate(-1.5deg);
+            transform-origin: left;
+          "
+        >(since 2013!)</p>
+        <p class="lead" data-i18n="about.intro.1">KUISA stands for Korea University International Student Assistants. Founded in September 2013, we help international students at KU settle into university life.</p>
+        <p class="lead" data-i18n="about.intro.2">Students from different cultures and backgrounds meet here as fellow KU students, share friendships, and help make each other's time at university a little brighter.</p>
+
+        <!-- How we're organized -->
+        <h2 class="section-title" data-i18n="about.org.title">How we're organized</h2>
+        <div class="org">
+          <ul class="org-teams org-top">
+            <li style="--c: #f2786a; --t: -1deg"><strong data-i18n="about.org.core">President Team</strong></li>
+          </ul>
+          <ul class="org-teams">
+            <li style="--c: #ffe55c; --t: 1deg"><strong data-i18n="about.org.leaders">Group Leaders</strong></li>
+            <li style="--c: #c8ebc4; --t: -0.5deg"><strong data-i18n="about.org.academic">Academic Team</strong></li>
+            <li style="--c: #ffc9da; --t: 1.2deg"><strong data-i18n="about.org.project">Project Team</strong></li>
+            <li style="--c: #cfe3fa; --t: -1.2deg"><strong data-i18n="about.org.hr">HR Team</strong></li>
+            <li style="--c: #c9c7c1; --t: 0.8deg"><strong data-i18n="about.org.media">Media Team</strong></li>
+          </ul>
+        </div>
+        <p class="org-note">
+          <a href="executives.html" style="font-weight: 700" data-i18n="about.org.link">Meet the executives →</a>
+        </p>
+
+        <!-- Bud & Buddy -->
+        <h2 class="section-title" data-i18n="about.pair.title">Bud &amp; Buddy</h2>
+        <p class="lead" data-i18n="about.pair.intro">KUISA pairs Korean KU students with international students. They help each other with classes and daily life, and become friends along the way.</p>
+        <div class="pair">
+          <div class="sticky" style="--c: #ffe55c; --t: -1.5deg">
+            <h3 class="hand" data-i18n="about.bud.title">Bud</h3>
+            <p class="who" data-i18n="about.bud.who">Korean KU students</p>
+            <p data-i18n="about.bud.text">Volunteers who help international students settle in. New buds join every semester by applying.</p>
+          </div>
+          <div class="pair-mid hand" aria-hidden="true">⇄</div>
+          <div class="sticky" style="--c: #cfe3fa; --t: 1deg">
+            <h3 class="hand" data-i18n="about.buddy.title">Buddy</h3>
+            <p class="who" data-i18n="about.buddy.who">International students at KU</p>
+            <p data-i18n="about.buddy.text">Any regular international student at KU can join KUISA's activities as a buddy.</p>
+          </div>
+        </div>
+
+        <!-- What we do -->
+        <h2 class="section-title" data-i18n="about.act.title">What we do</h2>
+        <p class="lead" data-i18n="about.act.text">We do lots together throughout the semester: opening parties, field day, KU festivals like 입실렌티 and 고연전, ending parties and much more!</p>
+        <ul class="tags">
+          <li class="hand" style="--c: #ffc9da; --t: -2deg" data-i18n="about.act.opening">Opening Party</li>
+          <li class="hand" style="--c: #c8ebc4; --t: 1.5deg" data-i18n="about.act.fieldday">Field Day</li>
+          <li class="hand" style="--c: #ffe55c; --t: -1deg" data-i18n="about.act.festivals">KU Festivals</li>
+          <li class="hand" style="--c: #cfe3fa; --t: 2deg" data-i18n="about.act.ending">Ending Party</li>
+          <li class="hand" style="--c: #e9e7e1; --t: -1.5deg" data-i18n="about.act.more">&amp; much more!</li>
+        </ul>
+
+        <!-- Contact -->
+        <h2 class="section-title" data-i18n="about.contact.title">Get in touch</h2>
+        <p class="lead" data-i18n="about.contact.text">The quickest way to reach us is a DM on Instagram.</p>
+        <div class="contact">
+          <a href="https://www.instagram.com/ku_kuisa/" target="_blank" rel="noopener">@ku_kuisa →</a>
+          <a class="plain" href="announcements.html" data-i18n="about.contact.ann">See announcements</a>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      /*
+        KOREAN TEXT FOR THIS PAGE
+        - English is written directly in the page above.
+        - Each line below matches an element with the same data-i18n="..." name.
+        - If a Korean line is missing, that spot just stays in English.
+        - Header and tab text is in site.js, not here.
+      */
+      var KO = {
+        "page.title": "소개 — KUISA",
+
+        "about.title": "KUISA 소개",
+        "about.note": "(2013년부터!)",
+        "about.intro.1": "KUISA는 Korea University International Student Assistants의 약자로, 2013년 9월에 만들어진 고려대학교 국제학생 도우미 단체예요. 국제학생들이 학교생활에 잘 적응할 수 있도록 도와요.",
+        "about.intro.2": "서로 다른 문화와 배경을 가진 학생들이 같은 고대인으로 만나 우정을 나누고, 서로의 대학생활에 빛이 되어 주는 곳이에요.",
+
+        "about.org.title": "KUISA 조직",
+        "about.org.core": "회장단",
+        "about.org.project": "기획팀",
+        "about.org.hr": "인사팀",
+        "about.org.academic": "학업팀",
+        "about.org.media": "미디어팀",
+        "about.org.leaders": "조장단",
+        "about.org.link": "운영진 보러 가기 →",
+
+        "about.pair.title": "벗 & 버디",
+        "about.pair.intro": "KUISA는 고려대 한국인 학생과 국제학생을 이어 줘요. 공부와 일상을 서로 도우며 자연스럽게 친구가 되어 가요.",
+        "about.bud.title": "벗",
+        "about.bud.who": "고려대 한국인 학생",
+        "about.bud.text": "국제학생들의 적응을 돕는 학생들이에요. 매 학기 지원을 통해 새로운 벗을 모집해요.",
+        "about.buddy.title": "버디",
+        "about.buddy.who": "고려대 국제학생",
+        "about.buddy.text": "고려대학교 정규 국제학생이라면 누구나 버디로 KUISA 활동에 참여할 수 있어요.",
+
+        "about.act.title": "KUISA 활동",
+        "about.act.text": "개강파티, 체육대회, 입실렌티·고연전 같은 학교 축제, 종강파티까지! 한 학기 동안 다양한 활동을 함께해요.",
+        "about.act.opening": "개강파티",
+        "about.act.fieldday": "체육대회",
+        "about.act.festivals": "학교 축제",
+        "about.act.ending": "종강파티",
+        "about.act.more": "그 외 다양한 활동!",
+
+        "about.contact.title": "연락하기",
+        "about.contact.text": "인스타그램 DM이 가장 빨라요.",
+        "about.contact.ann": "공지 보러 가기",
+      };
+    </script>
+  </body>
+</html>

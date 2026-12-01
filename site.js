@@ -15,11 +15,11 @@
 /* To add a page: add a line here. "#" means the page isn't made yet. */
 var TABS = [
   ["home", "index.html", "Home", "홈", "#e9e7e1"],
-  ["about", "#", "About", "소개", "#ffe55c"],
+  ["about", "about.html", "About", "소개", "#ffe55c"],
   ["announcements", "announcements.html", "Announcements", "공지", "#ffc9da"],
   ["clubs", "clubs.html", "Clubs", "소모임", "#f2786a"],
   ["executives", "executives.html", "Executives", "운영진", "#c8ebc4"],
-  ["guides", "#", "Freshman Guide", "신입생 가이드", "#cfe3fa"],
+  ["guides", "guide.html", "Freshman Guide", "신입생 가이드", "#cfe3fa"],
 ];
 
 var HEADER_KO = {
@@ -70,6 +70,41 @@ var HEADER_KO = {
   }
 })();
 
+/* ---- Korean tabs are exactly as wide as the English ones ---- */
+/* Measures the English tabs off-screen and gives each Korean tab that width. */
+function matchTabWidths() {
+  var nav = document.querySelector(".site-header .tabs");
+  if (!nav) return;
+  var tabs = nav.querySelectorAll(".tab");
+  tabs.forEach(function (t) { t.style.width = ""; t.style.flex = ""; });
+  if (document.documentElement.lang !== "ko") return;
+
+  var probe = nav.cloneNode(true);
+  probe.setAttribute("lang", "en");
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;flex-wrap:nowrap;overflow:visible";
+  probe.querySelectorAll(".tab").forEach(function (t, i) { t.textContent = TABS[i][2]; });
+  nav.parentNode.appendChild(probe);
+  var widths = [].map.call(probe.querySelectorAll(".tab"), function (t) { return t.getBoundingClientRect().width; });
+  probe.remove();
+
+  tabs.forEach(function (t, i) {
+    t.style.width = widths[i] + "px";
+    t.style.flex = "none";
+  });
+  // Phones: keep the open tab in view after the widths change
+  var open = nav.querySelector('[aria-current="page"]');
+  if (open && nav.scrollWidth > nav.clientWidth) {
+    nav.scrollLeft = open.offsetLeft - (nav.clientWidth - open.offsetWidth) / 2;
+  }
+}
+var tabResizeTimer;
+window.addEventListener("resize", function () {
+  clearTimeout(tabResizeTimer);
+  tabResizeTimer = setTimeout(matchTabWidths, 150);
+});
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(matchTabWidths);
+
 /* ---- 2. English / Korean switch ---- */
 /* Runs once the whole page (and its own KO list) has loaded. */
 document.addEventListener("DOMContentLoaded", function () {
@@ -104,6 +139,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try { localStorage.setItem("kuisa-lang", lang); } catch (e) {}
     // Pages that draw content with JavaScript (e.g. announcements)
     // listen for this and redraw in the new language.
+    matchTabWidths();
     window.KUISA_LANG = lang;
     document.dispatchEvent(new CustomEvent("kuisa-lang", { detail: lang }));
   }

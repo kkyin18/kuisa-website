@@ -123,6 +123,22 @@ a:hover {
 .tab:hover {
   color: #2b2b2b;
 }
+/* Korean labels are much shorter than English ones: give every tab a
+   minimum width, and Korean tabs more room and slightly larger text,
+   so the two versions look closer in size. */
+.tab {
+  min-width: 72px;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.tab:lang(ko) {
+  padding: 0 18px;
+  font-size: 15px;
+}
+.tab:lang(ko)[aria-current="page"] {
+  padding: 0 20px;
+}
+
 /* The open tab joins onto the page below it */
 .tab[aria-current="page"] {
   position: relative;
@@ -217,5 +233,12 @@ a:hover {
     min-height: 44px;
     padding: 0 13px;
     margin-bottom: 0;
+  }
+  .tab:lang(ko) {
+    padding: 0 14px;
+    min-width: 60px;
+  }
+  .tab:lang(ko)[aria-current="page"] {
+    padding: 0 16px;
   }
 }
