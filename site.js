@@ -17,7 +17,7 @@ var TABS = [
   ["home", "index.html", "Home", "홈", "#e9e7e1"],
   ["about", "#", "About", "소개", "#ffe55c"],
   ["announcements", "#", "Announcements", "공지", "#ffc9da"],
-  ["groups", "#", "Small Groups", "소모임", "#f2786a"],
+  ["clubs", "clubs.html", "Clubs", "소모임", "#f2786a"],
   ["executives", "executives.html", "Executives", "운영진", "#c8ebc4"],
   ["guides", "#", "Freshman Guide", "신입생 가이드", "#cfe3fa"],
 ];

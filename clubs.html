@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clubs — KUISA</title>
+
+    <!-- Link preview (KakaoTalk, Instagram, Discord...) and browser tab icon.
+         The image address must be the full https:// address. -->
+    <meta name="description" content="KUISA clubs that meet around a shared interest." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KUISA" />
+    <meta property="og:title" content="Clubs — KUISA" />
+    <meta property="og:description" content="KUISA clubs that meet around a shared interest." />
+    <meta property="og:url" content="https://kkyin18.github.io/kuisa-website/clubs.html" />
+    <meta property="og:image" content="https://kkyin18.github.io/kuisa-website/logo.png" />
+    <meta property="og:image:alt" content="KUISA logo" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&amp;family=Kalam:wght@400;700&amp;family=Gaegu:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      /* ---- Club cards: taped poster + name + leader + description ---- */
+      .club-grid {
+        margin: 56px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 64px 44px;
+      }
+      @media (max-width: 900px) {
+        .club-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 560px) {
+        .club-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+      }
+      .poster {
+        margin: 0;
+        position: relative;
+        background: #e9e7e1;
+        padding: 8px;
+        box-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.5),
+          0 10px 24px rgba(0, 0, 0, 0.4);
+        transform: rotate(var(--tilt, 0deg));
+        transition: transform 0.25s ease;
+      }
+      .club:hover .poster {
+        transform: rotate(0deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .poster { transition: none; }
+      }
+      .tape {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        width: 84px;
+        height: 24px;
+        margin-left: -42px;
+        background: var(--tape);
+        opacity: 0.75;
+        transform: rotate(-3deg);
+      }
+      /* Grey box shown until a real poster is added (3:4, portrait) */
+      .poster-slot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 3 / 4;
+        background: #cbc7bd;
+        color: #7a776f;
+        font-size: 22px;
+      }
+      .poster img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+      .club-name {
+        margin: 24px 0 0;
+        font-weight: 900;
+        font-size: 24px;
+        line-height: 1.25;
+      }
+      /* 소모임장: label, then 3 rows of name + KakaoTalk ID */
+      .club-leaders-label {
+        margin: 10px 0 0;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #b3b3ba;
+      }
+      .club-leaders {
+        margin: 4px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .club-leaders li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0 12px;
+        padding: 4px 0;
+        border-bottom: 1px dashed #3a3d45;
+      }
+      .club-leaders li:last-child {
+        border-bottom: 0;
+      }
+      .leader-name {
+        font-size: 21px;
+        color: #9db4ff;
+      }
+      .kakao {
+        font-size: 14px;
+        color: #b3b3ba;
+      }
+      /* One tap selects the whole ID, ready to copy */
+      .kakao-id {
+        color: #eceae4;
+        font-weight: 600;
+        user-select: all;
+      }
+      .club-desc {
+        margin: 10px 0 0;
+        font-size: 16px;
+        color: #d6d4ce;
+      }
+    </style>
+  </head>
+  <body data-page="clubs">
+    <div class="page">
+      <!-- Header and tabs are drawn by site.js (edit them there) -->
+      <script src="site.js"></script>
+
+      <main
+        style="
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)
+            clamp(80px, 10vw, 128px);
+        "
+      >
+        <!-- Page title -->
+        <h1
+          style="
+            margin: 0;
+            font-weight: 900;
+            font-size: clamp(40px, 5vw, 68px);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+          "
+          data-i18n="clubs.title"
+        >Clubs</h1>
+        <p
+          class="hand"
+          data-i18n="clubs.note"
+          style="
+            margin: 10px 0 0;
+            font-size: 24px;
+            color: #9db4ff;
+            transform: rotate(-1.5deg);
+            transform-origin: left;
+          "
+        >(find your people!)</p>
+        <p style="margin: 20px 0 0; max-width: 34em" data-i18n="clubs.intro">Clubs that meet around a shared interest. Join one, or a few.</p>
+
+        <!--
+          HOW TO ADD A POSTER
+          Replace a line like:
+            <div class="poster-slot hand" aria-hidden="true">poster</div>
+          with:
+            <img src="your-poster.jpg" alt="Club name poster" />
+          Portrait posters (3:4) fit best. Put the file next to this page.
+        -->
+
+        <ul class="club-grid">
+          <li class="club">
+            <figure class="poster" style="--tilt: -1.5deg; --tape: #ffe55c">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="poster-slot hand" aria-hidden="true">poster</div>
+            </figure>
+            <h2 class="club-name" data-i18n="club.1.name">Beer Club</h2>
+            <p class="club-leaders-label" data-i18n="club.leader">Leaders</p>
+            <ul class="club-leaders">
+              <li>
+                <span class="hand leader-name" data-i18n="club.1.leader.1">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.1.leader.2">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.1.leader.3">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+            </ul>
+            <p class="club-desc" data-i18n="club.1.desc">Trying different beers around Seoul and chatting over a glass. For members of legal drinking age.</p>
+          </li>
+          <li class="club">
+            <figure class="poster" style="--tilt: 1deg; --tape: #ffc9da">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="poster-slot hand" aria-hidden="true">poster</div>
+            </figure>
+            <h2 class="club-name" data-i18n="club.2.name">Bucket List Club</h2>
+            <p class="club-leaders-label" data-i18n="club.leader">Leaders</p>
+            <ul class="club-leaders">
+              <li>
+                <span class="hand leader-name" data-i18n="club.2.leader.1">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.2.leader.2">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.2.leader.3">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+            </ul>
+            <p class="club-desc" data-i18n="club.2.desc">Ticking off the things everyone wants to do in Korea, one outing at a time.</p>
+          </li>
+          <li class="club">
+            <figure class="poster" style="--tilt: -0.5deg; --tape: #c8ebc4">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="poster-slot hand" aria-hidden="true">poster</div>
+            </figure>
+            <h2 class="club-name" data-i18n="club.3.name">Coin Karaoke Club</h2>
+            <p class="club-leaders-label" data-i18n="club.leader">Leaders</p>
+            <ul class="club-leaders">
+              <li>
+                <span class="hand leader-name" data-i18n="club.3.leader.1">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.3.leader.2">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.3.leader.3">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+            </ul>
+            <p class="club-desc" data-i18n="club.3.desc">Singing our hearts out at coin noraebang. No singing skills needed!</p>
+          </li>
+          <li class="club">
+            <figure class="poster" style="--tilt: 1.5deg; --tape: #cfe3fa">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="poster-slot hand" aria-hidden="true">poster</div>
+            </figure>
+            <h2 class="club-name" data-i18n="club.4.name">Bread &amp; Dessert Club</h2>
+            <p class="club-leaders-label" data-i18n="club.leader">Leaders</p>
+            <ul class="club-leaders">
+              <li>
+                <span class="hand leader-name" data-i18n="club.4.leader.1">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.4.leader.2">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.4.leader.3">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+            </ul>
+            <p class="club-desc" data-i18n="club.4.desc">Finding the best bakeries and dessert cafés, from around campus to all over Seoul.</p>
+          </li>
+          <li class="club">
+            <figure class="poster" style="--tilt: -1deg; --tape: #f2786a">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="poster-slot hand" aria-hidden="true">poster</div>
+            </figure>
+            <h2 class="club-name" data-i18n="club.5.name">Foodie Club</h2>
+            <p class="club-leaders-label" data-i18n="club.leader">Leaders</p>
+            <ul class="club-leaders">
+              <li>
+                <span class="hand leader-name" data-i18n="club.5.leader.1">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.5.leader.2">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.5.leader.3">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+            </ul>
+            <p class="club-desc" data-i18n="club.5.desc">Exploring local restaurants and hidden gems, from Anam to the rest of Seoul.</p>
+          </li>
+          <li class="club">
+            <figure class="poster" style="--tilt: 0.5deg; --tape: #ffe55c">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="poster-slot hand" aria-hidden="true">poster</div>
+            </figure>
+            <h2 class="club-name" data-i18n="club.6.name">Sports Club</h2>
+            <p class="club-leaders-label" data-i18n="club.leader">Leaders</p>
+            <ul class="club-leaders">
+              <li>
+                <span class="hand leader-name" data-i18n="club.6.leader.1">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.6.leader.2">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+              <li>
+                <span class="hand leader-name" data-i18n="club.6.leader.3">[Name]</span>
+                <span class="kakao"><span data-i18n="club.kakao">KakaoTalk ID</span> <span class="kakao-id">[kakao-id]</span></span>
+              </li>
+            </ul>
+            <p class="club-desc" data-i18n="club.6.desc">Playing and watching sports together, whatever your level.</p>
+          </li>
+        </ul>
+      </main>
+    </div>
+
+    <script>
+      /*
+        KOREAN TEXT FOR THIS PAGE
+        - English is written directly in the page above.
+        - Each line below matches an element with the same data-i18n="..." name.
+        - If a Korean line is missing, that spot just stays in English.
+        - Header and tab text is in site.js, not here.
+        - The switching itself is done by site.js.
+      */
+      var KO = {
+        "page.title": "소모임 — KUISA",
+
+        "clubs.title": "소모임",
+        "clubs.note": "(나랑 잘 맞는 사람 찾기!)",
+        "clubs.intro": "같은 관심사로 모이는 작은 모임이에요. 하나만 들어와도, 여러 개 들어와도 좋아요.",
+        "club.leader": "소모임장",
+        "club.kakao": "카톡 ID",
+
+        "club.1.name": "맥주소모임",
+        "club.1.leader.1": "[이름]",
+        "club.1.leader.2": "[이름]",
+        "club.1.leader.3": "[이름]",
+        "club.1.desc": "서울 곳곳의 다양한 맥주를 마셔 보며 편하게 이야기 나누는 모임이에요. 성인만 참여할 수 있어요.",
+
+        "club.2.name": "버킷리스트소모임",
+        "club.2.leader.1": "[이름]",
+        "club.2.leader.2": "[이름]",
+        "club.2.leader.3": "[이름]",
+        "club.2.desc": "한국에 있는 동안 꼭 해보고 싶은 것들을 하나씩 함께 해 나가는 모임이에요.",
+
+        "club.3.name": "코인노래방소모임",
+        "club.3.leader.1": "[이름]",
+        "club.3.leader.2": "[이름]",
+        "club.3.leader.3": "[이름]",
+        "club.3.desc": "코인노래방에서 마음껏 노래 부르는 모임이에요. 노래 실력은 상관없어요!",
+
+        "club.4.name": "빵/디저트소모임",
+        "club.4.leader.1": "[이름]",
+        "club.4.leader.2": "[이름]",
+        "club.4.leader.3": "[이름]",
+        "club.4.desc": "학교 근처부터 서울 곳곳까지, 맛있는 빵집과 디저트 카페를 찾아다녀요.",
+
+        "club.5.name": "맛집탐방소모임",
+        "club.5.leader.1": "[이름]",
+        "club.5.leader.2": "[이름]",
+        "club.5.leader.3": "[이름]",
+        "club.5.desc": "안암부터 서울 곳곳의 맛집과 숨은 명소를 함께 탐방해요.",
+
+        "club.6.name": "스포츠소모임",
+        "club.6.leader.1": "[이름]",
+        "club.6.leader.2": "[이름]",
+        "club.6.leader.3": "[이름]",
+        "club.6.desc": "실력과 상관없이 함께 운동하고, 경기도 같이 보러 가요.",
+      };
+    </script>
+  </body>
+</html>
