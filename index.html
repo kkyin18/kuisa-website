@@ -11,30 +11,11 @@
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&amp;family=Kalam:wght@400;700&amp;family=Gaegu:wght@400;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&amp;family=Kalam:wght@400;700&amp;family=Gaegu:wght@400;700&amp;display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="site.css" />
     <style>
-      body {
-        margin: 0;
-        background: #1c1d21;
-      }
-      a {
-        color: #9db4ff;
-      }
-      a:hover {
-        color: #c9d6ff;
-      }
-
-      /* ---- Fonts and sizes that differ by language ---- */
-      /* English */
-      .page {
-        font-family: "Figtree", "Pretendard Variable", system-ui, sans-serif;
-        line-height: 1.65;
-      }
-      .hand {
-        font-family: "Kalam", "Gaegu", cursive;
-      }
       .size-note { font-size: 27px; }
       .size-caption { font-size: 24px; }
       .size-sticky { font-size: 22px; }
@@ -42,15 +23,6 @@
       .size-tick-note { font-size: 22px; }
       .box-offset { margin-top: 3px; }
 
-      /* Korean */
-      :lang(ko) .page {
-        font-family: "Pretendard Variable", system-ui, sans-serif;
-        line-height: 1.7;
-        word-break: keep-all;
-      }
-      :lang(ko) .hand {
-        font-family: "Gaegu", cursive;
-      }
       :lang(ko) .size-note { font-size: 28px; }
       :lang(ko) .size-caption { font-size: 25px; }
       :lang(ko) .size-sticky { font-size: 23px; }
@@ -74,217 +46,12 @@
       :lang(ko) .slogan { order: 1; font-weight: 900; font-size: clamp(48px, 7vw, 100px); line-height: 1.1; letter-spacing: -0.03em; }
       :lang(ko) .tagline { order: 2; font-weight: 500; font-size: clamp(20px, 2.2vw, 27px); line-height: inherit; letter-spacing: normal; }
 
-      /* EN / 한국어 switch */
-      .lang-link {
-        display: inline-flex;
-        align-items: center;
-        min-height: 36px;
-        padding: 0 8px;
-        color: #eceae4;
-      }
-      .lang-link[aria-current="true"] {
-        font-weight: 700;
-        text-decoration: none;
-        background: linear-gradient(transparent 55%, rgba(255, 229, 92, 0.42) 55%);
-      }
     </style>
   </head>
-  <body>
-    <div
-      class="page"
-      style="
-        background-color: #1c1d21;
-        background-image:
-          linear-gradient(#2a2c33 1px, transparent 1px),
-          linear-gradient(90deg, #2a2c33 1px, transparent 1px);
-        background-size: 28px 28px;
-        color: #eceae4;
-        font-size: 17px;
-        min-height: 100vh;
-        overflow-x: hidden;
-      "
-    >
-      <!-- Header: binder tabs, each opens its own page -->
-      <header style="background: #141519; border-bottom: 2px solid #3a3d45">
-        <div
-          style="
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 16px clamp(16px, 4vw, 48px) 0;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 12px 24px;
-          "
-        >
-          <a
-            href="#"
-            style="
-              display: flex;
-              align-items: center;
-              gap: 12px;
-              padding-bottom: 14px;
-              text-decoration: none;
-              color: #eceae4;
-            "
-          >
-            <img
-              src="logo.png"
-              alt="KUISA logo"
-              style="width: 44px; height: 44px; object-fit: contain"
-            />
-            <span
-              style="display: flex; flex-direction: column; line-height: 1.1"
-              ><span style="font-weight: 900; font-size: 22px">KUISA</span
-              ><span style="font-size: 11.5px; color: #b3b3ba; white-space: nowrap" data-i18n="brand.sub"
-                >Korea University International Student Assistants</span
-              ></span
-            >
-          </a>
-          <div
-            style="
-              display: flex;
-              flex-wrap: wrap;
-              align-items: flex-end;
-              gap: 6px;
-            "
-          >
-            <nav
-              aria-label="Main"
-              data-i18n-aria="nav.label"
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                align-items: flex-end;
-                gap: 4px;
-                font-size: 14px;
-                font-weight: 700;
-              "
-            >
-              <a
-                href="#"
-                aria-current="page"
-                data-i18n="nav.home"
-                style="
-                  position: relative;
-                  z-index: 1;
-                  margin-bottom: -2px;
-                  display: inline-flex;
-                  align-items: center;
-                  min-height: 50px;
-                  padding: 0 15px;
-                  background: #1c1d21;
-                  border: 2px solid #3a3d45;
-                  border-bottom: 0;
-                  border-radius: 10px 10px 0 0;
-                  color: #eceae4;
-                  text-decoration: none;
-                "
-                >Home</a
-              >
-              <a
-                href="#"
-                data-i18n="nav.about"
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  min-height: 44px;
-                  padding: 0 13px;
-                  background: #ffe55c;
-                  border: 2px solid transparent;
-                  border-bottom: 0;
-                  border-radius: 10px 10px 0 0;
-                  color: #2b2b2b;
-                  text-decoration: none;
-                "
-                >About</a
-              >
-              <a
-                href="#"
-                data-i18n="nav.announcements"
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  min-height: 44px;
-                  padding: 0 13px;
-                  background: #ffc9da;
-                  border: 2px solid transparent;
-                  border-bottom: 0;
-                  border-radius: 10px 10px 0 0;
-                  color: #2b2b2b;
-                  text-decoration: none;
-                "
-                >Announcements</a
-              >
-              <a
-                href="#"
-                data-i18n="nav.groups"
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  min-height: 44px;
-                  padding: 0 13px;
-                  background: #f2786a;
-                  border: 2px solid transparent;
-                  border-bottom: 0;
-                  border-radius: 10px 10px 0 0;
-                  color: #2b2b2b;
-                  text-decoration: none;
-                "
-                >Small Groups</a
-              >
-              <a
-                href="#"
-                data-i18n="nav.executives"
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  min-height: 44px;
-                  padding: 0 13px;
-                  background: #c8ebc4;
-                  border: 2px solid transparent;
-                  border-bottom: 0;
-                  border-radius: 10px 10px 0 0;
-                  color: #2b2b2b;
-                  text-decoration: none;
-                "
-                >Executives</a
-              >
-              <a
-                href="#"
-                data-i18n="nav.guides"
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  min-height: 44px;
-                  padding: 0 13px;
-                  background: #cfe3fa;
-                  border: 2px solid transparent;
-                  border-bottom: 0;
-                  border-radius: 10px 10px 0 0;
-                  color: #2b2b2b;
-                  text-decoration: none;
-                "
-                >Freshman Guide</a
-              >
-            </nav>
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                gap: 2px;
-                padding: 0 0 8px 12px;
-                font-size: 14px;
-              "
-            >
-              <a href="#en" class="lang-link" data-set-lang="en" lang="en">EN</a>
-              <span aria-hidden="true">/</span>
-              <a href="#ko" class="lang-link" data-set-lang="ko" lang="ko">한국어</a>
-            </div>
-          </div>
-        </div>
-      </header>
+  <body data-page="home">
+    <div class="page">
+      <!-- Header and tabs are drawn by site.js (edit them there) -->
+      <script src="site.js"></script>
 
       <!-- Hero -->
       <section
@@ -810,23 +577,15 @@
 
     <script>
       /*
-        HOW THE LANGUAGES WORK
+        KOREAN TEXT FOR THIS PAGE
         - English is written directly in the page above.
-        - Korean is in the list below. Each line matches an element in the
-          page with the same data-i18n="..." name.
-        - To change Korean text, edit it here. To change English, edit the page.
+        - Each line below matches an element with the same data-i18n="..." name.
         - If a Korean line is missing, that spot just stays in English.
+        - Header and tab text is in site.js, not here.
+        - The switching itself is done by site.js.
       */
       var KO = {
         "page.title": "KUISA — 고려대학교 국제학생 도우미",
-        "brand.sub": "고려대학교 국제학생 도우미",
-        "nav.label": "주 메뉴",
-        "nav.home": "홈",
-        "nav.about": "소개",
-        "nav.announcements": "공지",
-        "nav.groups": "소모임",
-        "nav.executives": "운영진",
-        "nav.guides": "신입생 가이드",
 
         "hero.note": "메모: 여기선 혼자가 아니야",
         "hero.tagline.before": "누구나",
@@ -861,53 +620,6 @@
         "event.details": "자세히 보기 →",
       };
 
-      (function () {
-        var textEls = document.querySelectorAll("[data-i18n]");
-        var ariaEls = document.querySelectorAll("[data-i18n-aria]");
-        var enTitle = document.title;
-
-        // Remember the English that is written in the page
-        textEls.forEach(function (el) { el._en = el.textContent; });
-        ariaEls.forEach(function (el) { el._en = el.getAttribute("aria-label"); });
-
-        function setLang(lang) {
-          if (lang !== "ko") lang = "en";
-          var ko = lang === "ko";
-          textEls.forEach(function (el) {
-            var k = el.getAttribute("data-i18n");
-            el.textContent = ko && k in KO ? KO[k] : el._en;
-          });
-          ariaEls.forEach(function (el) {
-            var k = el.getAttribute("data-i18n-aria");
-            el.setAttribute("aria-label", ko && k in KO ? KO[k] : el._en);
-          });
-          document.querySelectorAll("[data-set-lang]").forEach(function (a) {
-            if (a.getAttribute("data-set-lang") === lang) a.setAttribute("aria-current", "true");
-            else a.removeAttribute("aria-current");
-          });
-          document.documentElement.lang = lang;
-          document.title = ko ? KO["page.title"] : enTitle;
-          try { localStorage.setItem("kuisa-lang", lang); } catch (e) {}
-        }
-
-        document.addEventListener("click", function (e) {
-          var link = e.target.closest("[data-set-lang]");
-          if (!link) return;
-          e.preventDefault();
-          var lang = link.getAttribute("data-set-lang");
-          setLang(lang);
-          history.replaceState(null, "", "#" + lang);
-        });
-
-        var start = location.hash.slice(1);
-        if (start !== "en" && start !== "ko") {
-          try { start = localStorage.getItem("kuisa-lang"); } catch (e) { start = null; }
-        }
-        if (!start) {
-          start = (navigator.language || "").toLowerCase().indexOf("ko") === 0 ? "ko" : "en";
-        }
-        setLang(start);
-      })();
     </script>
   </body>
 </html>

@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Executives — KUISA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&amp;family=Kalam:wght@400;700&amp;family=Gaegu:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      /* ---- Executive cards (taped polaroids) ---- */
+      .exec-grid {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 48px 36px;
+      }
+      .exec-grid.lead {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 340px));
+        justify-content: center;
+        gap: 48px 56px;
+      }
+      /* Group leaders: 6 in one row, 3 + 3 on smaller screens */
+      .exec-grid.six {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 40px 28px;
+      }
+      /* 3-person teams: two teams side by side, one per row on smaller screens */
+      .team-pairs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 64px;
+      }
+      .exec-grid.trio {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px 28px;
+      }
+      @media (max-width: 900px) {
+        .exec-grid.six {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .team-pairs {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* Phones: keep 3 per row, with smaller text so names still fit */
+      @media (max-width: 540px) {
+        .exec-grid.six,
+        .exec-grid.trio {
+          gap: 32px 14px;
+        }
+        .six .exec-name,
+        .trio .exec-name {
+          font-size: 18px;
+        }
+        .six .exec-role,
+        .trio .exec-role {
+          font-size: 14px;
+          margin-top: 12px;
+        }
+        .six .exec-meta,
+        .trio .exec-meta {
+          font-size: 12px;
+        }
+        .six .photo-slot,
+        .trio .photo-slot {
+          font-size: 15px;
+        }
+        .six .polaroid,
+        .trio .polaroid {
+          padding: 6px 6px 8px;
+        }
+        .six .tape,
+        .trio .tape {
+          width: 48px;
+          margin-left: -24px;
+          height: 16px;
+          top: -8px;
+        }
+      }
+      /* The middle cards sit a little lower, like photos pinned by hand */
+      .exec-grid.six > .exec:nth-child(even),
+      .exec-grid.trio > .exec:nth-child(2) {
+        margin-top: 22px;
+      }
+      .exec {
+        text-align: center;
+      }
+      .polaroid {
+        margin: 0;
+        position: relative;
+        background: #e9e7e1;
+        padding: 10px 10px 12px;
+        box-shadow:
+          0 1px 3px rgba(0, 0, 0, 0.5),
+          0 10px 24px rgba(0, 0, 0, 0.4);
+        transform: rotate(var(--tilt, 0deg));
+        transition: transform 0.25s ease;
+      }
+      .exec:hover .polaroid {
+        transform: rotate(0deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .polaroid {
+          transition: none;
+        }
+      }
+      .tape {
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        width: 76px;
+        height: 22px;
+        margin-left: -38px;
+        background: var(--tape, rgba(255, 229, 92, 0.6));
+        opacity: 0.75;
+        transform: rotate(-4deg);
+      }
+      /* Grey box shown until a real photo is added */
+      .photo-slot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1 / 1;
+        background: #cbc7bd;
+        color: #7a776f;
+        font-size: 20px;
+      }
+      .polaroid img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+      .exec-name {
+        display: block;
+        margin-top: 8px;
+        color: #2b2b2b;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .lead .exec-name {
+        font-size: 28px;
+      }
+      .exec-role {
+        margin: 18px 0 0;
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .lead .exec-role {
+        font-size: 20px;
+      }
+      .exec-meta {
+        margin: 2px 0 0;
+        font-size: 15px;
+        color: #b3b3ba;
+      }
+    </style>
+  </head>
+  <body data-page="executives">
+    <div class="page">
+      <!-- Header and tabs are drawn by site.js (edit them there) -->
+      <script src="site.js"></script>
+
+      <main
+        style="
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)
+            clamp(80px, 10vw, 128px);
+        "
+      >
+        <!-- Page title -->
+        <h1
+          style="
+            margin: 0;
+            font-weight: 900;
+            font-size: clamp(40px, 5vw, 68px);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+          "
+          data-i18n="exec.title"
+        >
+          Meet the executives
+        </h1>
+        <p
+          class="hand"
+          data-i18n="exec.note"
+          style="
+            margin: 10px 0 0;
+            font-size: 24px;
+            color: #9db4ff;
+            transform: rotate(-1.5deg);
+            transform-origin: left;
+          "
+        >
+          (say hi if you see us on campus!)
+        </p>
+        <p style="margin: 20px 0 0; max-width: 34em" data-i18n="exec.intro">
+          The students running KUISA's 26th cohort. If you're not sure who to
+          ask, start with anyone here.
+        </p>
+
+        <!--
+          HOW TO ADD A PHOTO
+          Replace a line like:
+            <div class="photo-slot hand" aria-hidden="true">photo</div>
+          with:
+            <img src="your-photo.jpg" alt="Name" />
+          Square photos look best. Put the photo file next to this page.
+        -->
+
+        <!-- President and vice president -->
+        <h2
+          style="
+            margin: clamp(28px, 3vw, 36px) 0 0;
+            font-weight: 900;
+            font-size: clamp(28px, 3.2vw, 40px);
+          "
+          data-i18n="president.title"
+        >
+          President Team
+        </h2>
+        <ul class="exec-grid lead" style="margin-top: 44px">
+          <li class="exec">
+            <figure class="polaroid" style="--tilt: -2deg; --tape: #ffe55c">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="photo-slot hand" aria-hidden="true">photo</div>
+              <figcaption class="hand exec-name" data-i18n="president.1.name">
+                [Name]
+              </figcaption>
+            </figure>
+            <p class="exec-role" data-i18n="president.1.role">President</p>
+            <p class="exec-meta" data-i18n="president.1.meta">
+              [Major] · [Year]
+            </p>
+          </li>
+          <li class="exec">
+            <figure class="polaroid" style="--tilt: 1.5deg; --tape: #ffc9da">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="photo-slot hand" aria-hidden="true">photo</div>
+              <figcaption class="hand exec-name" data-i18n="president.2.name">
+                [Name]
+              </figcaption>
+            </figure>
+            <p class="exec-role" data-i18n="president.2.role">Vice President</p>
+            <p class="exec-meta" data-i18n="president.2.meta">
+              [Major] · [Year]
+            </p>
+          </li>
+        </ul>
+
+        <!-- Group Leaders (6) -->
+        <h2
+          style="
+            margin: clamp(48px, 5vw, 64px) 0 0;
+            font-weight: 900;
+            font-size: clamp(28px, 3.2vw, 40px);
+          "
+          data-i18n="leader.team.title"
+        >
+          Group Leaders
+        </h2>
+        <ul class="exec-grid six" style="margin-top: 44px">
+          <li class="exec">
+            <figure class="polaroid" style="--tilt: 1deg; --tape: #c8ebc4">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="photo-slot hand" aria-hidden="true">photo</div>
+              <figcaption class="hand exec-name" data-i18n="leader.1.name">
+                [Name]
+              </figcaption>
+            </figure>
+            <p class="exec-role" data-i18n="leader.1.role">Group 1 Leader&nbsp;· Head Group Leader</p>
+            <p class="exec-meta" data-i18n="leader.1.meta">
+              [Major] · [Year]
+            </p>
+          </li>
+          <li class="exec">
+            <figure class="polaroid" style="--tilt: -1.5deg; --tape: #cfe3fa">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="photo-slot hand" aria-hidden="true">photo</div>
+              <figcaption class="hand exec-name" data-i18n="leader.2.name">
+                [Name]
+              </figcaption>
+            </figure>
+            <p class="exec-role" data-i18n="leader.2.role">Group 2 Leader</p>
+            <p class="exec-meta" data-i18n="leader.2.meta">
+              [Major] · [Year]
+            </p>
+          </li>
+          <li class="exec">
+            <figure class="polaroid" style="--tilt: 2deg; --tape: #ffe55c">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="photo-slot hand" aria-hidden="true">photo</div>
+              <figcaption class="hand exec-name" data-i18n="leader.3.name">
+                [Name]
+              </figcaption>
+            </figure>
+            <p class="exec-role" data-i18n="leader.3.role">Group 3 Leader</p>
+            <p class="exec-meta" data-i18n="leader.3.meta">
+              [Major] · [Year]
+            </p>
+          </li>
+          <li class="exec">
+            <figure class="polaroid" style="--tilt: -0.5deg; --tape: #f2786a">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="photo-slot hand" aria-hidden="true">photo</div>
+              <figcaption class="hand exec-name" data-i18n="leader.4.name">
+                [Name]
+              </figcaption>
+            </figure>
+            <p class="exec-role" data-i18n="leader.4.role">Group 4 Leader</p>
+            <p class="exec-meta" data-i18n="leader.4.meta">
+              [Major] · [Year]
+            </p>
+          </li>
+          <li class="exec">
+            <figure class="polaroid" style="--tilt: 1.5deg; --tape: #ffc9da">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="photo-slot hand" aria-hidden="true">photo</div>
+              <figcaption class="hand exec-name" data-i18n="leader.5.name">
+                [Name]
+              </figcaption>
+            </figure>
+            <p class="exec-role" data-i18n="leader.5.role">Group 5 Leader</p>
+            <p class="exec-meta" data-i18n="leader.5.meta">
+              [Major] · [Year]
+            </p>
+          </li>
+          <li class="exec">
+            <figure class="polaroid" style="--tilt: -2deg; --tape: #c8ebc4">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="photo-slot hand" aria-hidden="true">photo</div>
+              <figcaption class="hand exec-name" data-i18n="leader.6.name">
+                [Name]
+              </figcaption>
+            </figure>
+            <p class="exec-role" data-i18n="leader.6.role">Group 6 Leader</p>
+            <p class="exec-meta" data-i18n="leader.6.meta">
+              [Major] · [Year]
+            </p>
+          </li>
+        </ul>
+
+        <!-- 3-person teams, shown two per row. To add a team, copy a whole <section>. -->
+        <div class="team-pairs">
+          <section>
+            <h2
+              style="
+                margin: clamp(48px, 5vw, 64px) 0 0;
+                font-weight: 900;
+                font-size: clamp(28px, 3.2vw, 40px);
+              "
+              data-i18n="academic.team.title"
+            >
+              Academic Team
+            </h2>
+            <ul class="exec-grid trio" style="margin-top: 44px">
+              <li class="exec">
+                <figure class="polaroid" style="--tilt: 1deg; --tape: #c8ebc4">
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption
+                    class="hand exec-name"
+                    data-i18n="academic.1.name"
+                  >
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="academic.1.role">Team Leader&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="academic.1.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+              <li class="exec">
+                <figure
+                  class="polaroid"
+                  style="--tilt: -1.5deg; --tape: #cfe3fa"
+                >
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption
+                    class="hand exec-name"
+                    data-i18n="academic.2.name"
+                  >
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="academic.2.role">Team Member&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="academic.2.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+              <li class="exec">
+                <figure class="polaroid" style="--tilt: 2deg; --tape: #ffe55c">
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption
+                    class="hand exec-name"
+                    data-i18n="academic.3.name"
+                  >
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="academic.3.role">Team Member&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="academic.3.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h2
+              style="
+                margin: clamp(48px, 5vw, 64px) 0 0;
+                font-weight: 900;
+                font-size: clamp(28px, 3.2vw, 40px);
+              "
+              data-i18n="project.team.title"
+            >
+              Project Team
+            </h2>
+            <ul class="exec-grid trio" style="margin-top: 44px">
+              <li class="exec">
+                <figure
+                  class="polaroid"
+                  style="--tilt: -0.5deg; --tape: #f2786a"
+                >
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="project.1.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="project.1.role">Team Leader&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="project.1.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+              <li class="exec">
+                <figure
+                  class="polaroid"
+                  style="--tilt: 1.5deg; --tape: #ffc9da"
+                >
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="project.2.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="project.2.role">Team Member&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="project.2.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+              <li class="exec">
+                <figure class="polaroid" style="--tilt: -2deg; --tape: #c8ebc4">
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="project.3.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="project.3.role">Team Member&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="project.3.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h2
+              style="
+                margin: clamp(48px, 5vw, 64px) 0 0;
+                font-weight: 900;
+                font-size: clamp(28px, 3.2vw, 40px);
+              "
+              data-i18n="HR.team.title"
+            >
+              HR Team
+            </h2>
+            <ul class="exec-grid trio" style="margin-top: 44px">
+              <li class="exec">
+                <figure class="polaroid" style="--tilt: 1deg; --tape: #c8ebc4">
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="HR.1.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="HR.1.role">Team Leader&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="HR.1.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+              <li class="exec">
+                <figure
+                  class="polaroid"
+                  style="--tilt: -1.5deg; --tape: #cfe3fa"
+                >
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="HR.2.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="HR.2.role">Team Member&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="HR.2.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+              <li class="exec">
+                <figure class="polaroid" style="--tilt: 2deg; --tape: #ffe55c">
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="HR.3.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="HR.3.role">Team Member&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="HR.3.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h2
+              style="
+                margin: clamp(48px, 5vw, 64px) 0 0;
+                font-weight: 900;
+                font-size: clamp(28px, 3.2vw, 40px);
+              "
+              data-i18n="media.team.title"
+            >
+              Media Team
+            </h2>
+            <ul class="exec-grid trio" style="margin-top: 44px">
+              <li class="exec">
+                <figure
+                  class="polaroid"
+                  style="--tilt: -0.5deg; --tape: #f2786a"
+                >
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="media.1.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="media.1.role">Team Leader&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="media.1.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+              <li class="exec">
+                <figure
+                  class="polaroid"
+                  style="--tilt: 1.5deg; --tape: #ffc9da"
+                >
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="media.2.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="media.2.role">Team Member&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="media.2.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+              <li class="exec">
+                <figure class="polaroid" style="--tilt: -2deg; --tape: #c8ebc4">
+                  <span class="tape" aria-hidden="true"></span>
+                  <div class="photo-slot hand" aria-hidden="true">photo</div>
+                  <figcaption class="hand exec-name" data-i18n="media.3.name">
+                    [Name]
+                  </figcaption>
+                </figure>
+                <p class="exec-role" data-i18n="media.3.role">Team Member&nbsp;· Group&nbsp;[#]</p>
+                <p class="exec-meta" data-i18n="media.3.meta">
+                  [Major] · [Year]
+                </p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      /*
+        KOREAN TEXT FOR THIS PAGE
+        - English is written directly in the page above.
+        - Each line below matches an element with the same data-i18n="..." name.
+        - If a Korean line is missing, that spot just stays in English.
+        - Header and tab text is in site.js, not here.
+        - The switching itself is done by site.js.
+      */
+      var KO = {
+        "page.title": "운영진 — KUISA",
+
+        "exec.title": "운영진 소개",
+        "exec.note": "(캠퍼스에서 보면 인사해 줘!)",
+        "exec.intro":
+          "KUISA 26기를 이끄는 사람들이에요. 누구한테 물어봐야 할지 모르겠다면, 아무나 편하게 찾아와 주세요.",
+
+        "president.title": "회장단",
+        "president.1.name": "[이름]",
+        "president.1.role": "회장",
+        "president.1.meta": "[전공] · [학번]",
+        "president.2.name": "[이름]",
+        "president.2.role": "부회장",
+        "president.2.meta": "[전공] · [학번]",
+
+        "leader.team.title": "조장단",
+        "leader.1.name": "[이름]",
+        "leader.1.role": "1조 조장 · 조장단장",
+        "leader.1.meta": "[전공] · [학번]",
+        "leader.2.name": "[이름]",
+        "leader.2.role": "2조 조장",
+        "leader.2.meta": "[전공] · [학번]",
+        "leader.3.name": "[이름]",
+        "leader.3.role": "3조 조장",
+        "leader.3.meta": "[전공] · [학번]",
+        "leader.4.name": "[이름]",
+        "leader.4.role": "4조 조장",
+        "leader.4.meta": "[전공] · [학번]",
+        "leader.5.name": "[이름]",
+        "leader.5.role": "5조 조장",
+        "leader.5.meta": "[전공] · [학번]",
+        "leader.6.name": "[이름]",
+        "leader.6.role": "6조 조장",
+        "leader.6.meta": "[전공] · [학번]",
+
+        "academic.team.title": "학업팀",
+        "academic.1.name": "[이름]",
+        "academic.1.role": "팀장 · [#]조 운영진",
+        "academic.1.meta": "[전공] · [학번]",
+        "academic.2.name": "[이름]",
+        "academic.2.role": "팀원 · [#]조 운영진",
+        "academic.2.meta": "[전공] · [학번]",
+        "academic.3.name": "[이름]",
+        "academic.3.role": "팀원 · [#]조 운영진",
+        "academic.3.meta": "[전공] · [학번]",
+
+        "project.team.title": "기획팀",
+        "project.1.name": "[이름]",
+        "project.1.role": "팀장 · [#]조 운영진",
+        "project.1.meta": "[전공] · [학번]",
+        "project.2.name": "[이름]",
+        "project.2.role": "팀원 · [#]조 운영진",
+        "project.2.meta": "[전공] · [학번]",
+        "project.3.name": "[이름]",
+        "project.3.role": "팀원 · [#]조 운영진",
+        "project.3.meta": "[전공] · [학번]",
+
+        "HR.team.title": "인사팀",
+        "HR.1.name": "[이름]",
+        "HR.1.role": "팀장 · [#]조 운영진",
+        "HR.1.meta": "[전공] · [학번]",
+        "HR.2.name": "[이름]",
+        "HR.2.role": "팀원 · [#]조 운영진",
+        "HR.2.meta": "[전공] · [학번]",
+        "HR.3.name": "[이름]",
+        "HR.3.role": "팀원 · [#]조 운영진",
+        "HR.3.meta": "[전공] · [학번]",
+
+        "media.team.title": "미디어팀",
+        "media.1.name": "[이름]",
+        "media.1.role": "팀장 · [#]조 운영진",
+        "media.1.meta": "[전공] · [학번]",
+        "media.2.name": "[이름]",
+        "media.2.role": "팀원 · [#]조 운영진",
+        "media.2.meta": "[전공] · [학번]",
+        "media.3.name": "[이름]",
+        "media.3.role": "팀원 · [#]조 운영진",
+        "media.3.meta": "[전공] · [학번]",
+      };
+    </script>
+  </body>
+</html>

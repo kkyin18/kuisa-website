@@ -1,0 +1,157 @@
+/*
+  SHARED STYLES — used by every page.
+  Change something here and it changes everywhere.
+  Styles that only one page uses stay in that page's own <style>.
+*/
+
+body {
+  margin: 0;
+  background: #1c1d21;
+}
+a {
+  color: #9db4ff;
+}
+a:hover {
+  color: #c9d6ff;
+}
+
+/* ---- Page background: dark grid paper ---- */
+.page {
+  background-color: #1c1d21;
+  background-image:
+    linear-gradient(#2a2c33 1px, transparent 1px),
+    linear-gradient(90deg, #2a2c33 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #eceae4;
+  font-size: 17px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---- Fonts that differ by language ---- */
+/* English */
+.page {
+  font-family: "DM Sans", "Pretendard Variable", system-ui, sans-serif;
+  line-height: 1.65;
+}
+.hand {
+  font-family: "Kalam", "Gaegu", cursive;
+}
+/* Korean */
+:lang(ko) .page {
+  font-family: "Pretendard Variable", system-ui, sans-serif;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+:lang(ko) .hand {
+  font-family: "Gaegu", cursive;
+}
+
+/* ---- Header (built by site.js) ---- */
+.site-header {
+  background: #141519;
+  border-bottom: 2px solid #3a3d45;
+}
+.site-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px clamp(16px, 4vw, 48px) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  text-decoration: none;
+  color: #eceae4;
+}
+.brand:hover {
+  color: #eceae4;
+}
+.brand img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-name {
+  font-weight: 900;
+  font-size: 22px;
+}
+.brand-sub {
+  font-size: 11.5px;
+  color: #b3b3ba;
+  white-space: nowrap;
+}
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Binder tabs. Each tab's colour comes from site.js */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 13px;
+  background: var(--tab-color);
+  border: 2px solid transparent;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  color: #2b2b2b;
+  text-decoration: none;
+}
+.tab:hover {
+  color: #2b2b2b;
+}
+/* The open tab joins onto the page below it */
+.tab[aria-current="page"] {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -2px;
+  min-height: 50px;
+  padding: 0 15px;
+  background: #1c1d21;
+  border-color: #3a3d45;
+  color: #eceae4;
+}
+
+/* EN / 한국어 switch */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 0 8px 12px;
+  font-size: 14px;
+}
+.lang-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 8px;
+  color: #eceae4;
+}
+.lang-link[aria-current="true"] {
+  font-weight: 700;
+  text-decoration: none;
+  background: linear-gradient(transparent 55%, rgba(255, 229, 92, 0.42) 55%);
+}
