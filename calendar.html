@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendar — KUISA</title>
+
+    <!-- Link preview (KakaoTalk, Instagram, Discord...) and browser tab icon.
+         The image address must be the full https:// address. -->
+    <meta name="description" content="KUISA's calendar of events for international students at Korea University. Coming soon." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KUISA" />
+    <meta property="og:title" content="Calendar — KUISA" />
+    <meta property="og:description" content="KUISA's calendar of events for international students at Korea University. Coming soon." />
+    <meta property="og:url" content="https://kkyin18.github.io/kuisa-website/calendar.html" />
+    <meta property="og:image" content="https://kkyin18.github.io/kuisa-website/logo.png" />
+    <meta property="og:image:alt" content="KUISA logo" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&amp;family=Kalam:wght@400;700&amp;family=Gaegu:wght@400;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      .construction {
+        min-height: 60vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .construction svg {
+        width: min(280px, 70vw);
+        height: auto;
+      }
+      .construction h1 {
+        margin: 28px 0 0;
+        font-weight: 900;
+        font-size: clamp(36px, 5vw, 60px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+      .construction p {
+        margin: 10px 0 0;
+        font-size: 26px;
+        color: #9db4ff;
+        transform: rotate(-1.5deg);
+      }
+    </style>
+  </head>
+  <body data-page="calendar">
+    <div class="page">
+      <!-- Header and tabs are drawn by site.js (edit them there) -->
+      <script src="site.js"></script>
+
+      <main
+        style="
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)
+            clamp(80px, 10vw, 128px);
+        "
+      >
+        <div class="construction">
+          <!-- Construction sign: striped barrier with a traffic cone -->
+          <svg viewBox="0 0 280 200" role="img" aria-label="Construction sign">
+            <defs>
+              <pattern id="stripes" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="14" height="28" fill="#ffe55c" />
+                <rect x="14" width="14" height="28" fill="#1c1d21" />
+              </pattern>
+            </defs>
+            <!-- barrier legs -->
+            <rect x="46" y="70" width="10" height="120" rx="2" fill="#8a8d96" />
+            <rect x="224" y="70" width="10" height="120" rx="2" fill="#8a8d96" />
+            <rect x="34" y="184" width="34" height="8" rx="3" fill="#6b6e78" />
+            <rect x="212" y="184" width="34" height="8" rx="3" fill="#6b6e78" />
+            <!-- barrier boards (slightly tilted, hand-placed) -->
+            <g transform="rotate(-2 140 60)">
+              <rect x="20" y="44" width="240" height="38" rx="4" fill="url(#stripes)" stroke="#eceae4" stroke-width="3" />
+            </g>
+            <g transform="rotate(1.5 140 110)">
+              <rect x="30" y="96" width="220" height="30" rx="4" fill="url(#stripes)" stroke="#eceae4" stroke-width="3" />
+            </g>
+            <!-- warning lights -->
+            <circle cx="51" cy="34" r="9" fill="#f2786a" />
+            <circle cx="229" cy="34" r="9" fill="#f2786a" />
+            <rect x="48" y="40" width="6" height="8" fill="#8a8d96" />
+            <rect x="226" y="40" width="6" height="8" fill="#8a8d96" />
+            <!-- traffic cone -->
+            <g transform="translate(150 108)">
+              <path d="M30 0 L52 82 L8 82 Z" fill="#f2786a" stroke="#1c1d21" stroke-width="2" stroke-linejoin="round" />
+              <path d="M22.5 28 L37.5 28 L41.5 43 L18.5 43 Z" fill="#eceae4" />
+              <path d="M15.5 55 L44.5 55 L47.5 66 L12.5 66 Z" fill="#eceae4" />
+              <rect x="0" y="80" width="60" height="8" rx="3" fill="#c24d40" stroke="#1c1d21" stroke-width="2" />
+            </g>
+          </svg>
+          <h1 data-i18n="guide.title">Under construction</h1>
+          <p class="hand" data-i18n="guide.note">(coming soon!)</p>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      /*
+        KOREAN TEXT FOR THIS PAGE
+        - Header and tab text is in site.js, not here.
+      */
+      var KO = {
+        "page.title": "캘린더 — KUISA",
+        "guide.title": "공사 중",
+        "guide.note": "(곧 만나요!)",
+      };
+    </script>
+  </body>
+</html>

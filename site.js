@@ -17,7 +17,9 @@ var TABS = [
   ["home", "index.html", "Home", "홈", "#e9e7e1"],
   ["about", "about.html", "About", "소개", "#ffe55c"],
   ["announcements", "announcements.html", "Announcements", "공지 사항", "#ffc9da"],
+  ["calendar", "calendar.html", "Calendar", "캘린더", "#dcc9f5"],
   ["clubs", "clubs.html", "Clubs", "소모임", "#f2786a"],
+  ["gallery", "gallery.html", "Gallery", "갤러리", "#ffcf9e"],
   ["executives", "executives.html", "Executives", "운영진", "#c8ebc4"],
   ["guides", "guide.html", "Freshman Guide", "신입생 가이드", "#cfe3fa"],
 ];
@@ -84,7 +86,11 @@ function matchTabWidths() {
   probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;flex-wrap:nowrap;overflow:visible";
   // Measure in the English font (the Korean page uses Pretendard)
   probe.style.fontFamily = '"DM Sans", "Pretendard Variable", system-ui, sans-serif';
-  probe.querySelectorAll(".tab").forEach(function (t, i) { t.textContent = TABS[i][2]; });
+  // English labels, none open (so every page gets the same width)
+  probe.querySelectorAll(".tab").forEach(function (t, i) {
+    t.textContent = TABS[i][2];
+    t.removeAttribute("aria-current");
+  });
   nav.parentNode.appendChild(probe);
   var widest = 0;
   probe.querySelectorAll(".tab").forEach(function (t) {

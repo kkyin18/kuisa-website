@@ -97,8 +97,6 @@ a:hover {
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 6px;
-  /* Stay on the right even when it drops below the logo */
-  margin-left: auto;
 }
 
 /* Binder tabs. Each tab's colour comes from site.js */
@@ -114,7 +112,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 13px;
+  padding: 0 12px;
   background: var(--tab-color);
   border: 2px solid transparent;
   border-bottom: 0;
@@ -137,17 +135,12 @@ a:hover {
   padding: 0 18px;
   font-size: 15px;
 }
-.tab:lang(ko)[aria-current="page"] {
-  padding: 0 20px;
-}
-
 /* The open tab joins onto the page below it */
 .tab[aria-current="page"] {
   position: relative;
   z-index: 1;
   margin-bottom: -2px;
   min-height: 50px;
-  padding: 0 15px;
   background: #1c1d21;
   border-color: #3a3d45;
   color: #eceae4;
@@ -192,8 +185,10 @@ a:hover {
   );
 }
 
-/* ---- Tablets and phones: the same-size tabs don't fit beside the logo ---- */
-@media (max-width: 1100px) {
+/* ---- Header layout, all screen sizes ----
+   The same-size tabs are too wide to fit beside the logo, so:
+   logo + EN / 한국어 on the top row, tabs on the row below. */
+@media all {
   .site-header-inner {
     padding-top: 12px;
     gap: 10px 12px;
@@ -258,14 +253,10 @@ a:hover {
   }
   .tab[aria-current="page"] {
     min-height: 44px;
-    padding: 0 13px;
     margin-bottom: 0;
   }
   .tab:lang(ko) {
     padding: 0 14px;
     min-width: 60px;
-  }
-  .tab:lang(ko)[aria-current="page"] {
-    padding: 0 16px;
   }
 }
