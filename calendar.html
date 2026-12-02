@@ -8,16 +8,16 @@
 
     <!-- Link preview (KakaoTalk, Instagram, Discord...) and browser tab icon.
          The image address must be the full https:// address. -->
-    <meta name="description" content="KUISA's calendar of events for international students at Korea University. Coming soon." />
+    <meta name="description" content="KUISA events and KU academic dates for international students at Korea University." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KUISA" />
     <meta property="og:title" content="Calendar — KUISA" />
-    <meta property="og:description" content="KUISA's calendar of events for international students at Korea University. Coming soon." />
+    <meta property="og:description" content="KUISA events and KU academic dates for international students at Korea University." />
     <meta property="og:url" content="https://kkyin18.github.io/kuisa-website/calendar.html" />
-    <meta property="og:image" content="https://kkyin18.github.io/kuisa-website/logo.png" />
+    <meta property="og:image" content="https://kkyin18.github.io/kuisa-website/images/logo.png" />
     <meta property="og:image:alt" content="KUISA logo" />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       rel="stylesheet"
@@ -29,30 +29,102 @@
     />
     <link rel="stylesheet" href="site.css" />
     <style>
-      .construction {
-        min-height: 60vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
+      main { max-width: 1240px; margin: 0 auto; padding: clamp(32px, 5vw, 56px) clamp(16px, 4vw, 48px) 96px; }
+      h1 { margin: 0; font-weight: 900; font-size: clamp(36px, 5vw, 56px); line-height: 1.1; letter-spacing: -0.02em; }
+      .note { margin: 6px 0 0; font-size: 22px; color: #9db4ff; transform: rotate(-1deg); display: inline-block; }
+
+      .cal-wrap { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; }
+
+      /* Planner page */
+      .cal { background: #1c1d21; border: 2px solid #3a3d45; border-radius: 12px; padding: 18px 18px 14px; box-shadow: 6px 8px 0 rgba(0,0,0,.35); }
+      .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .cal-month { font-size: 32px; font-weight: 700; margin: 0; }
+      .cal-nav { display: flex; gap: 6px; }
+      .cal-nav button { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #3a3d45; background: #141519; color: #eceae4; font-size: 18px; cursor: pointer; }
+      .cal-nav button:hover { border-color: #9db4ff; }
+      .cal-today { width: auto !important; padding: 0 14px; border-radius: 20px !important; font-size: 14px !important; font-weight: 700; }
+
+      .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1.5px solid #3a3d45; border-left: 1.5px solid #3a3d45; }
+      .dow { padding: 6px 8px; font-size: 13px; font-weight: 700; color: #b3b3ba; border-right: 1.5px solid #3a3d45; border-bottom: 1.5px solid #3a3d45; }
+      .dow:first-child { color: #f2786a; }
+      .day { min-height: 104px; padding: 4px 4px 6px; border-right: 1.5px solid #3a3d45; border-bottom: 1.5px solid #3a3d45; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+      .day.other { background: rgba(255,255,255,.015); }
+      .day.other .num { opacity: .3; }
+      .num { box-sizing: border-box; align-self: flex-start; width: 28px; height: 28px; border: 2px solid transparent; display: grid; place-items: center; font-size: 14px; font-weight: 700; margin: 0 0 2px 2px; }
+      .day.sun .num { color: #f2786a; }
+      /* Today: circled in pen */
+      .day.today .num { border: 2px solid #ffe55c; border-radius: 50% 45% 52% 48%; transform: rotate(-8deg); color: #ffe55c; }
+
+      /* Highlighter strips */
+      .ev { display: block; width: 100%; text-align: left; border: 0; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #2b2b2b; background: var(--c); padding: 2px 6px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .ev:hover { filter: brightness(1.08); }
+      .lane-gap { height: 21px; }
+      .ev.cont { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -5px; width: calc(100% + 5px); }
+      .ev.goes-on { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: -5px; width: calc(100% + 5px); }
+      .ev.cont.goes-on { width: calc(100% + 10px); }
+      .ev.cont:not(.week-start) { color: transparent; }
+
+      .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 13px; color: #b3b3ba; }
+      .legend span::before { content: ""; display: inline-block; width: 14px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 6px; }
+
+      /* Two notes: white paper, coloured header, handwriting */
+      .notes { display: flex; flex-direction: column; gap: 34px; padding-top: 10px; }
+      .upcoming { position: relative; background: #f7f5ef; color: #2b2b2b; transform: rotate(1.5deg); box-shadow: 4px 6px 0 rgba(0,0,0,.35); }
+      .upcoming + .upcoming { transform: rotate(-1.2deg); }
+      .upcoming::before { content: ""; position: absolute; z-index: 1; top: -12px; left: 50%; width: 90px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(236,234,228,.55); }
+      .upcoming + .upcoming::before { left: auto; right: 18px; transform: rotate(4deg); }
+      .upcoming h2 { margin: 0; padding: 14px 18px 8px; background: var(--c); font-size: 24px; line-height: 1.1; }
+      .note-body { padding: 6px 18px 14px; }
+      .upcoming ol { list-style: none; margin: 0; padding: 0; }
+      .upcoming li + li { border-top: 1.5px dashed rgba(0,0,0,.2); }
+      .upcoming button { all: unset; display: block; width: 100%; padding: 7px 0; cursor: pointer; }
+      .upcoming button:hover .u-title { text-decoration: underline; }
+      .u-date { display: block; font-size: 15px; color: #6b6e78; line-height: 1.2; }
+      .u-title { font-size: 19px; font-weight: 700; line-height: 1.25; }
+      .upcoming h3 { margin: 14px 0 2px; font-size: 18px; color: #6b6e78; }
+      .u-none { padding: 8px 0; color: #6b6e78; }
+
+      /* Phone list view */
+      .agenda { display: none; }
+      .ag-day { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1.5px dashed #3a3d45; }
+      .ag-date { text-align: center; line-height: 1.1; }
+      .ag-date b { display: block; font-size: 26px; }
+      .ag-date small { color: #b3b3ba; font-size: 12px; }
+      .ag-day.today .ag-date b { color: #ffe55c; }
+      .ag-list { display: flex; flex-direction: column; gap: 6px; }
+      .ag-list .ev { white-space: normal; font-size: 14px; padding: 6px 10px; border-radius: 6px; }
+      .ag-meta { display: block; font-weight: 400; font-size: 12.5px; opacity: .75; }
+      .ag-empty { padding: 20px 0; color: #b3b3ba; }
+
+      /* Event card */
+      .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(10,10,12,.7); display: none; align-items: center; justify-content: center; padding: 16px; }
+      .overlay.open { display: flex; }
+      .overlay { font-family: "DM Sans", "Pretendard Variable", system-ui, sans-serif; line-height: 1.5; }
+      :lang(ko) .overlay { font-family: "Pretendard Variable", system-ui, sans-serif; }
+      .card { position: relative; width: min(420px, 100%); background: #eceae4; color: #2b2b2b; border-radius: 4px; padding: 24px 22px 20px; transform: rotate(-1deg); box-shadow: 8px 10px 0 rgba(0,0,0,.4); }
+      .card::before { content: ""; position: absolute; top: -12px; left: 28px; width: 80px; height: 24px; transform: rotate(-4deg); background: var(--c); opacity: .85; }
+      .card .x { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 26px; cursor: pointer; color: #2b2b2b; }
+      .chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; background: var(--c); }
+      .card h2 { margin: 10px 0 8px; font-size: 24px; line-height: 1.25; }
+      .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 15px; }
+      .card dt { font-weight: 700; color: #6b6e78; }
+      .card dd { margin: 0; }
+      .card .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 8px; border: 2px solid #2b2b2b; background: #2b2b2b; color: #eceae4; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; }
+      .btn.ghost { background: transparent; color: #2b2b2b; }
+      .btn:hover { color: #eceae4; background: #444; }
+      .btn.ghost:hover { background: rgba(0,0,0,.08); color: #2b2b2b; }
+
+      @media (max-width: 900px) {
+        .cal-wrap { grid-template-columns: 1fr; }
+        .notes { flex-direction: row; flex-wrap: wrap; gap: 28px; }
+        .upcoming { flex: 1 1 260px; max-width: 420px; }
       }
-      .construction svg {
-        width: min(280px, 70vw);
-        height: auto;
-      }
-      .construction h1 {
-        margin: 28px 0 0;
-        font-weight: 900;
-        font-size: clamp(36px, 5vw, 60px);
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-      }
-      .construction p {
-        margin: 10px 0 0;
-        font-size: 26px;
-        color: #9db4ff;
-        transform: rotate(-1.5deg);
+      @media (max-width: 700px) {
+        .grid, .legend { display: none; }
+        .agenda { display: block; }
+        .cal { padding: 14px 14px 6px; }
+        .cal-month { font-size: 26px; }
       }
     </style>
   </head>
@@ -60,65 +132,305 @@
     <div class="page">
       <!-- Header and tabs are drawn by site.js (edit them there) -->
       <script src="site.js"></script>
+      <main>
+        <h1 data-i18n="cal.title">Calendar</h1>
+        <p class="note hand" data-i18n="cal.note">(save the dates!)</p>
 
-      <main
-        style="
-          max-width: 1240px;
-          margin: 0 auto;
-          padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)
-            clamp(80px, 10vw, 128px);
-        "
-      >
-        <div class="construction">
-          <!-- Construction sign: striped barrier with a traffic cone -->
-          <svg viewBox="0 0 280 200" role="img" aria-label="Construction sign">
-            <defs>
-              <pattern id="stripes" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <rect width="14" height="28" fill="#ffe55c" />
-                <rect x="14" width="14" height="28" fill="#1c1d21" />
-              </pattern>
-            </defs>
-            <!-- barrier legs -->
-            <rect x="46" y="70" width="10" height="120" rx="2" fill="#8a8d96" />
-            <rect x="224" y="70" width="10" height="120" rx="2" fill="#8a8d96" />
-            <rect x="34" y="184" width="34" height="8" rx="3" fill="#6b6e78" />
-            <rect x="212" y="184" width="34" height="8" rx="3" fill="#6b6e78" />
-            <!-- barrier boards (slightly tilted, hand-placed) -->
-            <g transform="rotate(-2 140 60)">
-              <rect x="20" y="44" width="240" height="38" rx="4" fill="url(#stripes)" stroke="#eceae4" stroke-width="3" />
-            </g>
-            <g transform="rotate(1.5 140 110)">
-              <rect x="30" y="96" width="220" height="30" rx="4" fill="url(#stripes)" stroke="#eceae4" stroke-width="3" />
-            </g>
-            <!-- warning lights -->
-            <circle cx="51" cy="34" r="9" fill="#f2786a" />
-            <circle cx="229" cy="34" r="9" fill="#f2786a" />
-            <rect x="48" y="40" width="6" height="8" fill="#8a8d96" />
-            <rect x="226" y="40" width="6" height="8" fill="#8a8d96" />
-            <!-- traffic cone -->
-            <g transform="translate(150 108)">
-              <path d="M30 0 L52 82 L8 82 Z" fill="#f2786a" stroke="#1c1d21" stroke-width="2" stroke-linejoin="round" />
-              <path d="M22.5 28 L37.5 28 L41.5 43 L18.5 43 Z" fill="#eceae4" />
-              <path d="M15.5 55 L44.5 55 L47.5 66 L12.5 66 Z" fill="#eceae4" />
-              <rect x="0" y="80" width="60" height="8" rx="3" fill="#c24d40" stroke="#1c1d21" stroke-width="2" />
-            </g>
-          </svg>
-          <h1 data-i18n="guide.title">Under construction</h1>
-          <p class="hand" data-i18n="guide.note">(coming soon!)</p>
+        <div class="cal-wrap">
+          <section class="cal" aria-labelledby="cal-month">
+            <div class="cal-head">
+              <h2 class="cal-month hand" id="cal-month"></h2>
+              <div class="cal-nav">
+                <button type="button" id="prev" aria-label="Previous month">←</button>
+                <button type="button" id="today" class="cal-today" data-i18n="cal.today">Today</button>
+                <button type="button" id="next" aria-label="Next month">→</button>
+              </div>
+            </div>
+            <div class="grid" id="grid"></div>
+            <div class="agenda" id="agenda"></div>
+            <div class="legend" id="legend"></div>
+          </section>
+
+          <div class="notes">
+            <aside class="upcoming hand" style="--c: #ffc9da">
+              <h2 data-i18n="cal.kuisa">KUISA events</h2>
+              <div class="note-body">
+                <ol id="up-kuisa"></ol>
+                <h3 data-i18n="cal.tbd">Date TBD</h3>
+                <ol id="tbd"></ol>
+              </div>
+            </aside>
+            <aside class="upcoming hand" style="--c: #9fc0ff">
+              <h2 data-i18n="cal.school">School events</h2>
+              <div class="note-body">
+                <ol id="up-school"></ol>
+              </div>
+            </aside>
+          </div>
         </div>
       </main>
     </div>
 
+    <div class="overlay" id="overlay">
+      <div class="card" role="dialog" aria-modal="true" aria-labelledby="card-title" id="card"></div>
+    </div>
+
     <script>
-      /*
-        KOREAN TEXT FOR THIS PAGE
-        - Header and tab text is in site.js, not here.
-      */
       var KO = {
         "page.title": "캘린더 — KUISA",
-        "guide.title": "공사 중",
-        "guide.note": "(곧 만나요!)",
+        "cal.title": "캘린더",
+        "cal.note": "(일정 꼭 챙기세요!)",
+        "cal.today": "오늘",
+        "cal.kuisa": "KUISA 행사",
+        "cal.school": "학교 일정",
+        "cal.tbd": "날짜 미정",
       };
+
+      /* ---- Event types: [English, Korean, colour] ----
+         Events and notices are both KUISA, so they share KUISA pink. */
+      var TYPES = {
+        event: ["Event", "행사", "#ffc9da"],
+        notice: ["Notice", "공지", "#ffc9da"],
+        academic: ["KU academic", "학사일정", "#9fc0ff"],
+      };
+      // What the colour key under the calendar shows
+      var LEGEND = [
+        ["KUISA", "KUISA", "#ffc9da"],
+        ["School", "학교", "#9fc0ff"],
+      ];
+
+      /* ---- Events ----
+         To add an event, copy a line and change it:
+           id     a short name, no spaces
+           type   "event" or "notice" (KUISA), "academic" (KU school dates)
+           start  "YYYY-MM-DD", or null if the date isn't decided yet
+           end    last day, only for events that last several days
+           time   "19:00" (Korea time), leave out for all-day
+           en/ko  the title in English and Korean
+           place  ["English", "Korean"]
+           post   id of the Announcements post, for the "Read more" button */
+      var EVENTS = [
+        { id: "freshman-dinner", type: "event", start: null, en: "Freshman welcome dinner", ko: "신입생 환영회", post: "freshman-dinner" },
+        { id: "baseball-viewing", type: "event", start: null, en: "Baseball game viewing", ko: "야구 단체 관람", post: "baseball-viewing" },
+        { id: "opening-party", type: "event", start: null, en: "Opening party", ko: "개강파티", post: "opening-party" },
+      ];
+
+      /* Made-up examples, only shown at calendar.html?demo — delete when real dates are in */
+      var SAMPLE_EVENTS = [
+        { id: "buddy-27", type: "notice", start: "2026-12-01", end: "2026-12-14", en: "KUISA 27th Buddy recruitment", ko: "KUISA 27기 버디 모집", place: ["Online", "온라인"], post: "buddy-27" },
+        { id: "finals", type: "academic", start: "2026-12-14", end: "2026-12-19", en: "Final exams", ko: "기말고사" },
+        { id: "ending-party", type: "event", start: "2026-12-18", time: "19:00", en: "Ending party", ko: "종강파티", place: ["Anam", "안암"] },
+        { id: "winter-break", type: "academic", start: "2026-12-21", en: "Winter break begins", ko: "겨울방학 시작" },
+        { id: "xmas", type: "event", start: "2026-12-24", time: "18:00", en: "Christmas meetup", ko: "크리스마스 모임", place: ["TBD", "미정"] },
+        { id: "new-year", type: "event", start: "2027-01-09", time: "18:30", en: "New Year dinner", ko: "신년 회식", place: ["Anam", "안암"] },
+      ];
+      if (/[?&]demo(&|=|$)/.test(location.search)) EVENTS = SAMPLE_EVENTS.concat(EVENTS);
+
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var lang = function () { return window.KUISA_LANG === "ko" ? "ko" : "en"; };
+        var ko = function () { return lang() === "ko"; };
+        var parse = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); };
+        var key = function (d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var view = new Date(today.getFullYear(), today.getMonth(), 1);
+
+        var DOW = { en: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], ko: ["일", "월", "화", "수", "목", "금", "토"] };
+        var T = {
+          en: { when: "When", time: "Time", where: "Where", more: "Read more →", add: "Add to my calendar", none: "No events this month.", tbd: "Date TBD" },
+          ko: { when: "날짜", time: "시간", where: "장소", more: "자세히 보기 →", add: "내 캘린더에 추가", none: "이번 달 일정이 없어요.", tbd: "날짜 미정" },
+        };
+
+        // Give each dated event a fixed row ("lane") so multi-day strips stay level
+        (function () {
+          var ends = [];
+          EVENTS.filter(function (e) { return e.start; })
+            .sort(function (x, y) { return x.start < y.start ? -1 : 1; })
+            .forEach(function (e) {
+              var l = 0;
+              while (ends[l] && ends[l] >= e.start) l++;
+              e.lane = l;
+              ends[l] = e.end || e.start;
+            });
+        })();
+
+        function onDay(d) {
+          var k = key(d);
+          return EVENTS.filter(function (e) { return e.start && e.start <= k && (e.end || e.start) >= k; });
+        }
+        function fmt(d, withDow) {
+          if (ko()) return (d.getMonth() + 1) + "월 " + d.getDate() + "일" + (withDow ? " (" + DOW.ko[d.getDay()] + ")" : "");
+          return d.toLocaleDateString("en", withDow ? { weekday: "short", month: "short", day: "numeric" } : { month: "short", day: "numeric" });
+        }
+        function range(e) {
+          if (!e.start) return T[lang()].tbd;
+          var s = parse(e.start);
+          return e.end ? fmt(s) + " – " + fmt(parse(e.end)) : fmt(s, true);
+        }
+        function evBtn(e, cls) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "ev" + (cls ? " " + cls : "");
+          b.style.setProperty("--c", TYPES[e.type][2]);
+          b.textContent = e[lang()];
+          b.title = e[lang()];
+          b.onclick = function () { openCard(e); };
+          return b;
+        }
+
+        function render() {
+          var L = lang();
+          $("cal-month").textContent = ko()
+            ? view.getFullYear() + "년 " + (view.getMonth() + 1) + "월"
+            : view.toLocaleDateString("en", { month: "long", year: "numeric" });
+
+          // Month grid
+          var g = $("grid");
+          g.innerHTML = "";
+          DOW[L].forEach(function (n) { var c = document.createElement("div"); c.className = "dow"; c.textContent = n; g.appendChild(c); });
+          var first = new Date(view.getFullYear(), view.getMonth(), 1 - view.getDay());
+          var weeks = Math.ceil((view.getDay() + new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate()) / 7);
+          for (var i = 0; i < weeks * 7; i++) {
+            var d = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i);
+            var cell = document.createElement("div");
+            cell.className = "day" + (d.getMonth() !== view.getMonth() ? " other" : "") + (d.getDay() === 0 ? " sun" : "") + (+d === +today ? " today" : "");
+            var n = document.createElement("span"); n.className = "num"; n.textContent = d.getDate(); cell.appendChild(n);
+            var k = key(d);
+            var lanes = [];
+            onDay(d).forEach(function (e) { lanes[e.lane] = e; });
+            for (var li = 0; li < lanes.length; li++) {
+              var e = lanes[li];
+              if (!e) { var gap = document.createElement("div"); gap.className = "lane-gap"; cell.appendChild(gap); continue; }
+              var cls = [];
+              if (e.start < k) cls.push("cont");
+              if ((e.end || e.start) > k && d.getDay() !== 6) cls.push("goes-on");
+              if (e.start === k || d.getDay() === 0) cls.push("week-start");
+              cell.appendChild(evBtn(e, cls.join(" ")));
+            }
+            g.appendChild(cell);
+          }
+
+          // Phone list
+          var a = $("agenda");
+          a.innerHTML = "";
+          var last = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+          for (var day = 1; day <= last; day++) {
+            var dd = new Date(view.getFullYear(), view.getMonth(), day);
+            var evs = onDay(dd).filter(function (e) { return e.start === key(dd) || day === 1; });
+            if (!evs.length) continue;
+            var row = document.createElement("div");
+            row.className = "ag-day" + (+dd === +today ? " today" : "");
+            row.innerHTML = '<div class="ag-date"><b>' + day + "</b><small>" + DOW[L][dd.getDay()] + "</small></div>";
+            var list = document.createElement("div"); list.className = "ag-list";
+            evs.forEach(function (e) {
+              var b = evBtn(e);
+              var meta = [e.end ? range(e) : "", e.time || "", e.place ? e.place[ko() ? 1 : 0] : ""].filter(Boolean).join(" · ");
+              if (meta) { var m = document.createElement("span"); m.className = "ag-meta"; m.textContent = meta; b.appendChild(m); }
+              list.appendChild(b);
+            });
+            row.appendChild(list);
+            a.appendChild(row);
+          }
+          if (!a.children.length) a.innerHTML = '<p class="ag-empty">' + T[L].none + "</p>";
+
+          // Legend
+          $("legend").innerHTML = LEGEND.map(function (l) {
+            return '<span style="--c:' + l[2] + '">' + l[ko() ? 1 : 0] + "</span>";
+          }).join("");
+
+          // Notes: everything in the month being shown (including events that run into it)
+          var mFirst = key(view), mLast = key(new Date(view.getFullYear(), view.getMonth() + 1, 0));
+          var inMonth = EVENTS.filter(function (e) { return e.start && e.start <= mLast && (e.end || e.start) >= mFirst; })
+            .sort(function (x, y) { return x.start < y.start ? -1 : 1; });
+          fillList($("up-kuisa"), inMonth.filter(function (e) { return e.type !== "academic"; }), true);
+          fillList($("up-school"), inMonth.filter(function (e) { return e.type === "academic"; }), true);
+          fillList($("tbd"), EVENTS.filter(function (e) { return !e.start; }), false);
+        }
+        function fillList(ol, evs, withDate) {
+          ol.innerHTML = "";
+          if (!evs.length) { ol.innerHTML = '<li class="u-none">' + (ko() ? "이번 달 일정이 없어요" : "Nothing this month") + "</li>"; return; }
+          evs.forEach(function (e) {
+            var li = document.createElement("li"), b = document.createElement("button");
+            b.type = "button";
+            b.innerHTML = (withDate ? '<span class="u-date"></span>' : "") + '<span class="u-title"></span>';
+            if (withDate) b.querySelector(".u-date").textContent = range(e);
+            b.querySelector(".u-title").textContent = e[lang()];
+            b.onclick = function () { openCard(e); };
+            li.appendChild(b); ol.appendChild(li);
+          });
+        }
+
+        // ---- Event card ----
+        var lastFocus;
+        function openCard(e) {
+          var L = lang(), t = T[L], c = $("card");
+          lastFocus = document.activeElement;
+          c.style.setProperty("--c", TYPES[e.type][2]);
+          c.innerHTML =
+            '<button class="x" type="button" aria-label="Close">×</button>' +
+            '<span class="chip"></span><h2 id="card-title"></h2><dl></dl><div class="actions"></div>';
+          c.querySelector(".chip").textContent = TYPES[e.type][ko() ? 1 : 0];
+          c.querySelector("h2").textContent = e[L];
+          var dl = c.querySelector("dl");
+          [[t.when, range(e)], [t.time, e.time], [t.where, e.place && e.place[ko() ? 1 : 0]]].forEach(function (r) {
+            if (!r[1]) return;
+            var dt = document.createElement("dt"), dd = document.createElement("dd");
+            dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd);
+          });
+          var act = c.querySelector(".actions");
+          if (e.start) {
+            var add = document.createElement("button");
+            add.type = "button"; add.className = "btn"; add.textContent = t.add;
+            add.onclick = function () { downloadIcs(e); };
+            act.appendChild(add);
+          }
+          if (e.post) {
+            var more = document.createElement("a");
+            more.className = "btn ghost"; more.textContent = t.more;
+            more.href = "announcements.html?post=" + e.post;
+            act.appendChild(more);
+          }
+          c.querySelector(".x").onclick = closeCard;
+          $("overlay").classList.add("open");
+          c.querySelector(".x").focus();
+        }
+        function closeCard() { $("overlay").classList.remove("open"); if (lastFocus) lastFocus.focus(); }
+        $("overlay").addEventListener("click", function (ev) { if (ev.target.id === "overlay") closeCard(); });
+        document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeCard(); });
+
+        // ---- "Add to my calendar": a .ics file any calendar app opens ----
+        function downloadIcs(e) {
+          var pad = function (n) { return String(n).padStart(2, "0"); };
+          var ymd = function (d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); };
+          var utc = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""); };
+          var s = parse(e.start), lines;
+          if (e.time) {
+            var hm = e.time.split(":");
+            // Times are Korea time (UTC+9)
+            var st = new Date(Date.UTC(s.getFullYear(), s.getMonth(), s.getDate(), hm[0] - 9, +hm[1]));
+            var en = new Date(st.getTime() + 2 * 3600e3);
+            lines = ["DTSTART:" + utc(st), "DTEND:" + utc(en)];
+          } else {
+            var endDay = parse(e.end || e.start); endDay.setDate(endDay.getDate() + 1);
+            lines = ["DTSTART;VALUE=DATE:" + ymd(s), "DTEND;VALUE=DATE:" + ymd(endDay)];
+          }
+          var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//KUISA//Calendar//EN", "BEGIN:VEVENT",
+            "UID:" + e.id + "@kuisa", "DTSTAMP:" + utc(new Date())].concat(lines,
+            ["SUMMARY:" + e[lang()], e.place ? "LOCATION:" + e.place[ko() ? 1 : 0] : null, "END:VEVENT", "END:VCALENDAR"])
+            .filter(Boolean).join("\r\n");
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+          a.download = e.id + ".ics";
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+
+        $("prev").onclick = function () { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); };
+        $("next").onclick = function () { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); };
+        $("today").onclick = function () { view = new Date(today.getFullYear(), today.getMonth(), 1); render(); };
+        document.addEventListener("kuisa-lang", render);
+        render();
+      })();
     </script>
   </body>
 </html>

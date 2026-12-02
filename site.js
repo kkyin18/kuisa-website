@@ -46,7 +46,7 @@ var HEADER_KO = {
   var header =
     '<header class="site-header"><div class="site-header-inner">' +
       '<a class="brand" href="index.html">' +
-        '<img src="logo.png" alt="KUISA logo" />' +
+        '<img src="images/logo.png" alt="KUISA logo" />' +
         '<span class="brand-text">' +
           '<span class="brand-name">KUISA</span>' +
           '<span class="brand-sub" data-i18n="brand.sub">Korea University International Student Assistants</span>' +
