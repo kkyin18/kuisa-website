@@ -97,6 +97,8 @@ a:hover {
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 6px;
+  /* Stay on the right even when it drops below the logo */
+  margin-left: auto;
 }
 
 /* Binder tabs. Each tab's colour comes from site.js */
@@ -166,6 +168,18 @@ a:hover {
   padding: 0 8px;
   color: #eceae4;
 }
+/* Reserve the bold width so switching language doesn't shift the tabs */
+.lang-link {
+  flex-direction: column;
+  justify-content: center;
+}
+.lang-link::after {
+  content: attr(data-label);
+  font-weight: 700;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
 .lang-link[aria-current="true"] {
   font-weight: 700;
   text-decoration: none;
@@ -178,8 +192,8 @@ a:hover {
   );
 }
 
-/* ---- Phones and small tablets ---- */
-@media (max-width: 700px) {
+/* ---- Tablets and phones: the same-size tabs don't fit beside the logo ---- */
+@media (max-width: 1100px) {
   .site-header-inner {
     padding-top: 12px;
     gap: 10px 12px;
@@ -189,10 +203,6 @@ a:hover {
     flex: 1 1 0;
     padding-bottom: 0;
     min-width: 0;
-  }
-  /* Let the subtitle wrap instead of running off small screens */
-  .brand-sub {
-    white-space: normal;
   }
   /* Logo + language switch on the first row, tabs on the second */
   .header-right {
@@ -215,13 +225,30 @@ a:hover {
     margin-bottom: -2px;
     position: relative;
     z-index: 1;
-    font-size: 13.5px;
-    /* Fade at the right edge hints there are more tabs */
+  }
+  /* Fade at the right edge hints there are more tabs (only when they scroll) */
+  .tabs.scrolls {
     -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
     mask-image: linear-gradient(to right, #000 85%, transparent);
   }
   .tabs::-webkit-scrollbar {
     display: none;
+  }
+  /* Push the tabs to the right edge when they fit
+     (margin, not justify-content, so the row can still scroll) */
+  .tab:first-child {
+    margin-left: auto;
+  }
+}
+
+/* ---- Phones and small tablets ---- */
+@media (max-width: 700px) {
+  /* Let the subtitle wrap instead of running off small screens */
+  .brand-sub {
+    white-space: normal;
+  }
+  .tabs {
+    font-size: 13.5px;
   }
   .tab {
     flex: none;

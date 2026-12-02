@@ -16,7 +16,7 @@
 var TABS = [
   ["home", "index.html", "Home", "홈", "#e9e7e1"],
   ["about", "about.html", "About", "소개", "#ffe55c"],
-  ["announcements", "announcements.html", "Announcements", "공지", "#ffc9da"],
+  ["announcements", "announcements.html", "Announcements", "공지 사항", "#ffc9da"],
   ["clubs", "clubs.html", "Clubs", "소모임", "#f2786a"],
   ["executives", "executives.html", "Executives", "운영진", "#c8ebc4"],
   ["guides", "guide.html", "Freshman Guide", "신입생 가이드", "#cfe3fa"],
@@ -53,9 +53,9 @@ var HEADER_KO = {
       '<div class="header-right">' +
         '<nav class="tabs" aria-label="Main" data-i18n-aria="nav.label">' + tabs + "</nav>" +
         '<div class="lang-switch">' +
-          '<a href="#en" class="lang-link" data-set-lang="en" lang="en">EN</a>' +
+          '<a href="#en" class="lang-link" data-set-lang="en" lang="en" data-label="EN">EN</a>' +
           '<span aria-hidden="true">/</span>' +
-          '<a href="#ko" class="lang-link" data-set-lang="ko" lang="ko">한국어</a>' +
+          '<a href="#ko" class="lang-link" data-set-lang="ko" lang="ko" data-label="한국어">한국어</a>' +
         "</div>" +
       "</div>" +
     "</div></header>";
@@ -70,29 +70,37 @@ var HEADER_KO = {
   }
 })();
 
-/* ---- Korean tabs are exactly as wide as the English ones ---- */
-/* Measures the English tabs off-screen and gives each Korean tab that width. */
+/* ---- Every tab is the same size, in both languages ---- */
+/* Measures the English tabs off-screen and gives every tab the widest width. */
 function matchTabWidths() {
   var nav = document.querySelector(".site-header .tabs");
   if (!nav) return;
   var tabs = nav.querySelectorAll(".tab");
   tabs.forEach(function (t) { t.style.width = ""; t.style.flex = ""; });
-  if (document.documentElement.lang !== "ko") return;
 
   var probe = nav.cloneNode(true);
   probe.setAttribute("lang", "en");
   probe.setAttribute("aria-hidden", "true");
   probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;flex-wrap:nowrap;overflow:visible";
+  // Measure in the English font (the Korean page uses Pretendard)
+  probe.style.fontFamily = '"DM Sans", "Pretendard Variable", system-ui, sans-serif';
   probe.querySelectorAll(".tab").forEach(function (t, i) { t.textContent = TABS[i][2]; });
   nav.parentNode.appendChild(probe);
-  var widths = [].map.call(probe.querySelectorAll(".tab"), function (t) { return t.getBoundingClientRect().width; });
+  var widest = 0;
+  probe.querySelectorAll(".tab").forEach(function (t) {
+    widest = Math.max(widest, t.getBoundingClientRect().width);
+  });
   probe.remove();
 
-  tabs.forEach(function (t, i) {
-    t.style.width = widths[i] + "px";
+  tabs.forEach(function (t) {
+    t.style.width = widest + "px";
     t.style.flex = "none";
   });
-  // Phones: keep the open tab in view after the widths change
+  centreOpenTab(nav);
+}
+// Phones: keep the open tab in the middle of the sideways-scrolling row
+function centreOpenTab(nav) {
+  nav.classList.toggle("scrolls", nav.scrollWidth > nav.clientWidth + 1);
   var open = nav.querySelector('[aria-current="page"]');
   if (open && nav.scrollWidth > nav.clientWidth) {
     nav.scrollLeft = open.offsetLeft - (nav.clientWidth - open.offsetWidth) / 2;
