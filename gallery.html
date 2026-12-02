@@ -8,11 +8,11 @@
 
     <!-- Link preview (KakaoTalk, Instagram, Discord...) and browser tab icon.
          The image address must be the full https:// address. -->
-    <meta name="description" content="Photos from KUISA events at Korea University. Coming soon." />
+    <meta name="description" content="Photos from KUISA events at Korea University." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="KUISA" />
     <meta property="og:title" content="Gallery — KUISA" />
-    <meta property="og:description" content="Photos from KUISA events at Korea University. Coming soon." />
+    <meta property="og:description" content="Photos from KUISA events at Korea University." />
     <meta property="og:url" content="https://kkyin18.github.io/kuisa-website/gallery.html" />
     <meta property="og:image" content="https://kkyin18.github.io/kuisa-website/images/logo.png" />
     <meta property="og:image:alt" content="KUISA logo" />
@@ -29,30 +29,184 @@
     />
     <link rel="stylesheet" href="site.css" />
     <style>
-      .construction {
-        min-height: 60vh;
-        display: flex;
+      main {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px) clamp(80px, 10vw, 128px);
+      }
+      .title {
+        margin: 0;
+        font-weight: 900;
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+      }
+      .note {
+        margin: 10px 0 0;
+        font-size: 24px;
+        color: #9db4ff;
+        transform: rotate(-1.5deg);
+        transform-origin: left;
+      }
+
+      /* ---- Semester chips ---- */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+      .chips button {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 2px solid #6b6e78;
+        background: transparent;
+        color: #eceae4;
+        cursor: pointer;
+      }
+      .chips button[aria-pressed="true"] { background: #eceae4; border-color: #eceae4; color: #1c1d21; }
+
+      /* ---- Polaroid ---- */
+      .pol {
+        background: #e9e7e1;
+        padding: 8px 8px 30px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      }
+      .frame { aspect-ratio: 4 / 3; overflow: hidden; background: #d8d6cf; }
+      .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      /* Placeholder photo (no image yet) */
+      .ph {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(0, 0, 0, 0.22)), var(--p);
+      }
+      .ph svg { width: 22%; opacity: 0.45; }
+      .tape {
+        position: absolute;
+        z-index: 2;
+        top: -11px;
+        left: 50%;
+        width: 84px;
+        height: 22px;
+        transform: translateX(-50%) rotate(-4deg);
+        background: var(--t, rgba(255, 229, 92, 0.6));
+      }
+
+      /* ---- Album stacks ---- */
+      .albums {
+        list-style: none;
+        margin: 44px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+        gap: 60px 44px;
+      }
+      .stack { display: block; color: #eceae4; text-decoration: none; }
+      .stack:hover { color: #eceae4; }
+      .pile { position: relative; margin: 8px 16px 0; }
+      .pile .back {
+        position: absolute;
+        inset: 0;
+        transition: transform 0.25s ease;
+      }
+      .pile .b1 { transform: rotate(-6deg) translate(-6px, 4px); }
+      .pile .b2 { transform: rotate(5deg) translate(8px, 2px); }
+      .pile .top { position: relative; transform: rotate(var(--r)); transition: transform 0.25s ease; }
+      /* Nudge: the stack fans out a little */
+      .stack:hover .b1, .stack:focus-visible .b1 { transform: rotate(-11deg) translate(-22px, 6px); }
+      .stack:hover .b2, .stack:focus-visible .b2 { transform: rotate(10deg) translate(22px, 4px); }
+      .stack:hover .top, .stack:focus-visible .top { transform: rotate(0deg) translateY(-4px); }
+      .stack-label { margin: 20px 4px 0; }
+      .stack-title { display: block; font-size: 24px; font-weight: 700; line-height: 1.2; }
+      .stack-meta { display: block; margin-top: 2px; font-size: 14px; color: #b3b3ba; }
+      .empty { margin-top: 40px; color: #b3b3ba; }
+
+      /* ---- One album: polaroid wall ---- */
+      .back-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+      .album-head { margin-top: 8px; }
+      .album-head h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+      .album-head p { margin: 6px 0 0; color: #b3b3ba; }
+      .wall {
+        list-style: none;
+        margin: 36px 0 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+        gap: 40px 30px;
+      }
+      .wall button {
+        all: unset;
+        position: relative;
+        display: block;
+        cursor: pointer;
+        transform: rotate(var(--r));
+        transition: transform 0.2s ease;
+      }
+      .wall button:hover, .wall button:focus-visible { transform: rotate(0deg) scale(1.03); }
+      .wall button:focus-visible .pol { outline: 3px solid #ffe55c; outline-offset: 3px; }
+      .cap {
+        display: block;
+        margin: 6px 4px -22px;
+        min-height: 22px;
+        font-size: 17px;
+        line-height: 1.2;
+        color: #2b2b2b;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* ---- Big photo view ---- */
+      .viewer {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: none;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        text-align: center;
+        gap: 14px;
+        padding: 56px 16px 24px;
+        background: rgba(10, 10, 12, 0.93);
+        font-family: "DM Sans", "Pretendard Variable", system-ui, sans-serif;
+        color: #eceae4;
       }
-      .construction svg {
-        width: min(280px, 70vw);
-        height: auto;
+      :lang(ko) .viewer { font-family: "Pretendard Variable", system-ui, sans-serif; }
+      .viewer.open { display: flex; }
+      .viewer .shot {
+        background: #e9e7e1;
+        padding: 8px;
+        max-width: min(1100px, 100%);
       }
-      .construction h1 {
-        margin: 28px 0 0;
-        font-weight: 900;
-        font-size: clamp(36px, 5vw, 60px);
-        line-height: 1.1;
-        letter-spacing: -0.02em;
+      .viewer .shot img { display: block; max-width: 100%; max-height: 74vh; object-fit: contain; }
+      .viewer .shot .ph { width: min(900px, 86vw); aspect-ratio: 4 / 3; max-height: 74vh; }
+      .viewer .info { text-align: center; }
+      .viewer .count { font-size: 14px; color: #b3b3ba; }
+      .viewer .vcap { display: block; font-size: 22px; }
+      .viewer button {
+        position: absolute;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 0;
+        background: rgba(255, 255, 255, 0.9);
+        color: #1c1d21;
+        font-size: 22px;
+        cursor: pointer;
       }
-      .construction p {
-        margin: 10px 0 0;
-        font-size: 26px;
-        color: #9db4ff;
-        transform: rotate(-1.5deg);
+      .viewer .close { top: 12px; right: 12px; }
+      .viewer .prev { left: 12px; top: 50%; transform: translateY(-50%); }
+      .viewer .next { right: 12px; top: 50%; transform: translateY(-50%); }
+
+      @media (max-width: 560px) {
+        .albums { gap: 52px 0; }
+        .wall { grid-template-columns: 1fr 1fr; gap: 26px 16px; }
+        .wall .pol { padding: 5px 5px 24px; }
+        .cap { font-size: 14px; margin-bottom: -19px; }
+        .viewer .prev, .viewer .next { top: auto; bottom: 16px; transform: none; }
+        .viewer { padding-bottom: 80px; }
       }
     </style>
   </head>
@@ -61,64 +215,247 @@
       <!-- Header and tabs are drawn by site.js (edit them there) -->
       <script src="site.js"></script>
 
-      <main
-        style="
-          max-width: 1240px;
-          margin: 0 auto;
-          padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 48px)
-            clamp(80px, 10vw, 128px);
-        "
-      >
-        <div class="construction">
-          <!-- Construction sign: striped barrier with a traffic cone -->
-          <svg viewBox="0 0 280 200" role="img" aria-label="Construction sign">
-            <defs>
-              <pattern id="stripes" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <rect width="14" height="28" fill="#ffe55c" />
-                <rect x="14" width="14" height="28" fill="#1c1d21" />
-              </pattern>
-            </defs>
-            <!-- barrier legs -->
-            <rect x="46" y="70" width="10" height="120" rx="2" fill="#8a8d96" />
-            <rect x="224" y="70" width="10" height="120" rx="2" fill="#8a8d96" />
-            <rect x="34" y="184" width="34" height="8" rx="3" fill="#6b6e78" />
-            <rect x="212" y="184" width="34" height="8" rx="3" fill="#6b6e78" />
-            <!-- barrier boards (slightly tilted, hand-placed) -->
-            <g transform="rotate(-2 140 60)">
-              <rect x="20" y="44" width="240" height="38" rx="4" fill="url(#stripes)" stroke="#eceae4" stroke-width="3" />
-            </g>
-            <g transform="rotate(1.5 140 110)">
-              <rect x="30" y="96" width="220" height="30" rx="4" fill="url(#stripes)" stroke="#eceae4" stroke-width="3" />
-            </g>
-            <!-- warning lights -->
-            <circle cx="51" cy="34" r="9" fill="#f2786a" />
-            <circle cx="229" cy="34" r="9" fill="#f2786a" />
-            <rect x="48" y="40" width="6" height="8" fill="#8a8d96" />
-            <rect x="226" y="40" width="6" height="8" fill="#8a8d96" />
-            <!-- traffic cone -->
-            <g transform="translate(150 108)">
-              <path d="M30 0 L52 82 L8 82 Z" fill="#f2786a" stroke="#1c1d21" stroke-width="2" stroke-linejoin="round" />
-              <path d="M22.5 28 L37.5 28 L41.5 43 L18.5 43 Z" fill="#eceae4" />
-              <path d="M15.5 55 L44.5 55 L47.5 66 L12.5 66 Z" fill="#eceae4" />
-              <rect x="0" y="80" width="60" height="8" rx="3" fill="#c24d40" stroke="#1c1d21" stroke-width="2" />
-            </g>
-          </svg>
-          <h1 data-i18n="guide.title">Under construction</h1>
-          <p class="hand" data-i18n="guide.note">(coming soon!)</p>
+      <main>
+        <!-- All albums -->
+        <div id="list-view">
+          <h1 class="title" data-i18n="gal.title">Gallery</h1>
+          <p class="note hand" data-i18n="gal.note">(memories!)</p>
+          <div class="chips" id="chips" role="group" aria-label="Filter by semester" data-i18n-aria="gal.filter"></div>
+          <ul class="albums" id="albums"></ul>
         </div>
+
+        <!-- One album (opened with gallery.html?album=...) -->
+        <section id="album-view" hidden></section>
       </main>
+    </div>
+
+    <!-- Big photo view -->
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo">
+      <button type="button" class="close" aria-label="Close">×</button>
+      <button type="button" class="prev" aria-label="Previous photo">←</button>
+      <div class="shot" id="shot"></div>
+      <div class="info"><span class="vcap hand" id="vcap"></span><span class="count" id="vcount"></span></div>
+      <button type="button" class="next" aria-label="Next photo">→</button>
     </div>
 
     <script>
       /*
-        KOREAN TEXT FOR THIS PAGE
-        - Header and tab text is in site.js, not here.
+        KOREAN TEXT FOR THIS PAGE (the fixed parts)
+        - The albums themselves are in the ALBUMS list further down.
       */
       var KO = {
         "page.title": "갤러리 — KUISA",
-        "guide.title": "공사 중",
-        "guide.note": "(곧 만나요!)",
+        "gal.title": "갤러리",
+        "gal.note": "(추억 한가득!)",
+        "gal.filter": "학기별 보기",
       };
+
+      /*
+        ALBUMS — one per event, newest first is automatic.
+          id        short name used in the link, e.g. gallery.html?album=26-opening-assembly
+          en / ko   album title
+          date      "YYYY-MM-DD", or "YYYY-MM" if the day doesn't matter
+          semester  "2026-1" (spring) or "2026-2" (fall), for the chips
+          post      (optional) id of the Announcements post about this event
+          photos    list of photos, in order. The first one is the cover.
+                      src   the image, e.g. "images/gallery/opening-party/01.webp"
+                      thumb (optional) a smaller copy for the wall
+                      cap   (optional) caption ["English", "Korean"]
+        Compress photos before adding them (about 1600px wide, .webp).
+      */
+      var ALBUMS = [
+        {
+          id: "26-opening-assembly",
+          en: "26th Cohort Opening Assembly",
+          ko: "26기 개강총회",
+          date: "2026-09",
+          semester: "2026-2",
+          photos: [{ src: "images/groupphoto.webp", cap: ["KUISA 26기!", "KUISA 26기!"] }],
+        },
+      ];
+
+      /* Made-up albums with placeholder photos, only shown at gallery.html?demo */
+      function ph(colour, n) {
+        return Array.from({ length: n }, function (_, i) {
+          var c = ["#ffc9da", "#cfe3fa", "#ffe55c", "#c8ebc4", "#ffcf9e", "#dcc9f5"];
+          return { ph: i ? c[(c.indexOf(colour) + i) % c.length] : colour };
+        });
+      }
+      var SAMPLE_ALBUMS = [
+        { id: "kokoyeon-26", en: "고연전 2026", ko: "고연전 2026", date: "2026-09-26", semester: "2026-2", photos: ph("#f2786a", 7) },
+        { id: "field-day-26", en: "Field Day", ko: "체육대회", date: "2026-10-10", semester: "2026-2", photos: ph("#c8ebc4", 6) },
+        { id: "opening-party-26-2", en: "Opening Party", ko: "개강파티", date: "2026-09-05", semester: "2026-2", photos: ph("#ffc9da", 9) },
+        { id: "ending-party-26-1", en: "Ending Party", ko: "종강파티", date: "2026-06-19", semester: "2026-1", photos: ph("#dcc9f5", 4) },
+        { id: "ipselenti-26", en: "입실렌티 2026", ko: "입실렌티 2026", date: "2026-05-22", semester: "2026-1", photos: ph("#ffe55c", 5) },
+      ];
+      if (/[?&]demo(&|=|$)/.test(location.search)) ALBUMS = ALBUMS.concat(SAMPLE_ALBUMS);
+
+      var UI = {
+        all: { en: "All", ko: "전체" },
+        back: { en: "← All albums", ko: "← 앨범 목록" },
+        photos: { en: function (n) { return n + (n === 1 ? " photo" : " photos"); }, ko: function (n) { return "사진 " + n + "장"; } },
+        notFound: { en: "Album not found.", ko: "앨범을 찾을 수 없어요." },
+        none: { en: "No albums yet.", ko: "아직 앨범이 없어요." },
+        posts: { en: "Read the announcement →", ko: "공지 보기 →" },
+      };
+
+      var lang = window.KUISA_LANG || "en";
+      var filter = "all";
+      var TILT = [-2.5, 1.8, -1.2, 2.6, -0.6, 1.2, -2, 0.8];
+      var TAPE = ["rgba(255, 229, 92, 0.6)", "rgba(255, 201, 218, 0.7)", "rgba(207, 227, 250, 0.7)", "rgba(200, 235, 196, 0.7)"];
+      var CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="#1c1d21" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+
+      function t(o) { return o ? o[lang] || o.en : ""; }
+      function pick(pair) { return pair ? pair[lang === "ko" ? 1 : 0] : ""; }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function title(a) { return lang === "ko" ? a.ko : a.en; }
+      function fmtDate(s) {
+        var p = s.split("-"), d = new Date(+p[0], p[1] - 1, +(p[2] || 1));
+        if (lang === "ko") return p[0] + "년 " + +p[1] + "월" + (p[2] ? " " + +p[2] + "일" : "");
+        return d.toLocaleDateString("en", p[2] ? { month: "short", day: "numeric", year: "numeric" } : { month: "short", year: "numeric" });
+      }
+      function semName(s) {
+        var p = s.split("-");
+        return lang === "ko" ? p[0] + "-" + p[1] + "학기" : (p[1] === "1" ? "Spring " : "Fall ") + p[0];
+      }
+      function photoHTML(p, alt, wall) {
+        if (!p) return "";
+        if (p.ph) return '<div class="ph" style="--p:' + p.ph + '">' + CAMERA + "</div>";
+        return '<img src="' + esc(wall && p.thumb ? p.thumb : p.src) + '" alt="' + esc(alt) + '" loading="lazy" />';
+      }
+      function sorted() {
+        return ALBUMS.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+      }
+
+      // ---- All albums ----
+      function drawChips() {
+        var sems = [];
+        sorted().forEach(function (a) { if (sems.indexOf(a.semester) < 0) sems.push(a.semester); });
+        var box = document.getElementById("chips");
+        box.hidden = sems.length < 2;
+        box.innerHTML = ["all"].concat(sems).map(function (s) {
+          return '<button type="button" data-sem="' + s + '" aria-pressed="' + (filter === s) + '">' + (s === "all" ? t(UI.all) : semName(s)) + "</button>";
+        }).join("");
+      }
+      function drawAlbums() {
+        var list = sorted().filter(function (a) { return filter === "all" || a.semester === filter; });
+        var ul = document.getElementById("albums");
+        if (!list.length) { ul.innerHTML = '<li class="empty">' + t(UI.none) + "</li>"; return; }
+        ul.innerHTML = list.map(function (a, i) {
+          var name = title(a);
+          return (
+            '<li><a class="stack" href="?album=' + encodeURIComponent(a.id) + '">' +
+              '<div class="pile">' +
+                '<div class="back b1 pol"><div class="frame">' + photoHTML(a.photos[2], "", true) + "</div></div>" +
+                '<div class="back b2 pol"><div class="frame">' + photoHTML(a.photos[1], "", true) + "</div></div>" +
+                '<div class="top pol" style="--r:' + TILT[i % TILT.length] + 'deg">' +
+                  '<span class="tape" style="--t:' + TAPE[i % TAPE.length] + '"></span>' +
+                  '<div class="frame">' + photoHTML(a.photos[0], name, true) + "</div>" +
+                "</div>" +
+              "</div>" +
+              '<span class="stack-label"><span class="stack-title hand">' + esc(name) + "</span>" +
+              '<span class="stack-meta">' + fmtDate(a.date) + " · " + t(UI.photos)(a.photos.length) + "</span></span>" +
+            "</a></li>"
+          );
+        }).join("");
+      }
+
+      // ---- One album ----
+      function currentAlbum() {
+        var id = new URLSearchParams(location.search).get("album");
+        if (!id) return null;
+        return ALBUMS.find(function (a) { return a.id === id; }) || { missing: true };
+      }
+      function drawAlbum(a) {
+        var el = document.getElementById("album-view");
+        var back = '<a class="back-link" href="gallery.html">' + t(UI.back) + "</a>";
+        if (a.missing) { el.innerHTML = back + '<p class="empty">' + t(UI.notFound) + "</p>"; return; }
+        var name = title(a);
+        var html = back + '<div class="album-head"><h1>' + esc(name) + "</h1><p>" + fmtDate(a.date) + " · " + t(UI.photos)(a.photos.length) +
+          (a.post ? ' · <a href="announcements.html?post=' + encodeURIComponent(a.post) + '">' + t(UI.posts) + "</a>" : "") + "</p></div>";
+        html += '<ul class="wall">' + a.photos.map(function (p, i) {
+          var alt = pick(p.cap) || name + " — " + (i + 1);
+          return (
+            '<li><button type="button" data-i="' + i + '" style="--r:' + TILT[(i + 3) % TILT.length] + 'deg" aria-label="' + esc(alt) + '">' +
+              (i % 3 === 0 ? '<span class="tape" style="--t:' + TAPE[i % TAPE.length] + '"></span>' : "") +
+              '<span class="pol" style="display:block"><span class="frame" style="display:block">' + photoHTML(p, alt, true) + "</span>" +
+              '<span class="cap hand">' + esc(pick(p.cap)) + "</span></span>" +
+            "</button></li>"
+          );
+        }).join("") + "</ul>";
+        el.innerHTML = html;
+        document.title = name + " — KUISA";
+      }
+
+      // ---- Big photo view ----
+      var viewer = document.getElementById("viewer"), shown = 0, lastFocus = null;
+      function showPhoto(i) {
+        var a = currentAlbum(), n = a.photos.length;
+        shown = (i + n) % n;
+        var p = a.photos[shown], alt = pick(p.cap) || title(a) + " — " + (shown + 1);
+        document.getElementById("shot").innerHTML = p.ph ? photoHTML(p, alt) : '<img src="' + esc(p.src) + '" alt="' + esc(alt) + '" />';
+        document.getElementById("vcap").textContent = pick(p.cap);
+        document.getElementById("vcount").textContent = (shown + 1) + " / " + n;
+        viewer.querySelector(".prev").hidden = viewer.querySelector(".next").hidden = n < 2;
+      }
+      function openViewer(i) {
+        lastFocus = document.activeElement;
+        showPhoto(i);
+        viewer.classList.add("open");
+        viewer.querySelector(".close").focus();
+      }
+      function closeViewer() {
+        viewer.classList.remove("open");
+        if (lastFocus) lastFocus.focus();
+      }
+      document.getElementById("album-view").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-i]");
+        if (b) openViewer(+b.getAttribute("data-i"));
+      });
+      viewer.addEventListener("click", function (e) {
+        if (e.target.closest(".close") || e.target === viewer) closeViewer();
+        else if (e.target.closest(".next")) showPhoto(shown + 1);
+        else if (e.target.closest(".prev")) showPhoto(shown - 1);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!viewer.classList.contains("open")) return;
+        if (e.key === "Escape") closeViewer();
+        if (e.key === "ArrowRight") showPhoto(shown + 1);
+        if (e.key === "ArrowLeft") showPhoto(shown - 1);
+      });
+      // Swipe left/right (phones)
+      var touchX = null;
+      viewer.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+      viewer.addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) showPhoto(shown + (dx < 0 ? 1 : -1));
+      });
+
+      document.getElementById("chips").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-sem]");
+        if (!b) return;
+        filter = b.getAttribute("data-sem");
+        drawChips();
+        drawAlbums();
+      });
+
+      function draw() {
+        var a = currentAlbum();
+        document.getElementById("list-view").hidden = !!a;
+        document.getElementById("album-view").hidden = !a;
+        if (a) drawAlbum(a);
+        else { drawChips(); drawAlbums(); }
+        if (viewer.classList.contains("open")) showPhoto(shown);
+      }
+      // Redraw whenever the language changes (site.js sends this)
+      document.addEventListener("kuisa-lang", function (e) { lang = e.detail; draw(); });
+      draw();
     </script>
   </body>
 </html>
