@@ -50,7 +50,8 @@
       .day { min-height: 104px; padding: 4px 4px 6px; border-right: 1.5px solid #3a3d45; border-bottom: 1.5px solid #3a3d45; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
       .day.other { background: rgba(255,255,255,.015); }
       .day.other .num { opacity: .3; }
-      .num { box-sizing: border-box; align-self: flex-start; width: 28px; height: 28px; border: 2px solid transparent; display: grid; place-items: center; font-size: 14px; font-weight: 700; margin: 0 0 2px 2px; }
+      /* Day numbers: handwritten (Kalam in both languages, its digits read best) */
+      .num { box-sizing: border-box; align-self: flex-start; width: 32px; height: 32px; border: 2px solid transparent; display: grid; place-items: center; font-family: "Kalam", cursive; font-size: 17px; font-weight: 700; line-height: 1; padding-top: 2px; margin: 0 0 1px 1px; }
       .day.sun .num { color: #f2786a; }
       /* Today: circled in pen */
       .day.today .num { border: 2px solid #ffe55c; border-radius: 50% 45% 52% 48%; transform: rotate(-8deg); color: #ffe55c; }
@@ -88,7 +89,7 @@
       .agenda { display: none; }
       .ag-day { display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1.5px dashed #3a3d45; }
       .ag-date { text-align: center; line-height: 1.1; }
-      .ag-date b { display: block; font-size: 26px; }
+      .ag-date b { display: block; font-family: "Kalam", cursive; font-size: 30px; line-height: 1.1; }
       .ag-date small { color: #b3b3ba; font-size: 12px; }
       .ag-day.today .ag-date b { color: #ffe55c; }
       .ag-list { display: flex; flex-direction: column; gap: 6px; }
